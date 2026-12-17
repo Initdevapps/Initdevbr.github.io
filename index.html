@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&gt; init --dev | PWAs para autônomos e MEIs</title>
+  <meta name="description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs: ManutCar, MeuSalão e Forno &<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&gt; init --dev | PWAs para autônomos e MEIs</title>
+  <meta name="description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs: ManutCar, MeuSalão e Forno &amp; Fila." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b0e;
+      --surface: #0e1318;
+      --surface-hover: #131a21;
+      --border: #1e2933;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --green: #00ff41;
+      --green-dim: rgba(0, 255, 65, 0.12);
+      --green-border: rgba(0, 255, 65, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 11, 14, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.05em;
+      background-color: var(--green);
+      margin-left: 5px;
+      vertical-align: -2px;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #051108;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      border-color: #2f3e4d;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 0.82rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .terminal-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .terminal-strip code {
+      color: var(--green);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* Apps Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green-border);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .features {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .features li::before {
+      content: "› ";
+      color: var(--green);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card-link {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Pillars */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .pillar h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 64px 0 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand mono">&gt; init --dev<span class="cursor" aria-hidden="true"></span></a>
+      <nav class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#abordagem">Como funciona</a>
+        <a href="#apps" class="btn btn-primary">Acessar PWAs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge mono">$ ./init --mode=prod --target=mei-autonomos</div>
+        <h1>Sistemas leves e diretos para quem <span>trabalha por conta</span>.</h1>
+        <p>
+          Aplicativos web progressivos (PWAs) construídos com foco no que importa na rotina real:
+          abrem rápido no navegador, instalam na tela inicial do celular e evitam planilhas complexas.
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">Conhecer os aplicativos</a>
+          <a href="#abordagem" class="btn btn-ghost">Por que PWA?</a>
+        </div>
+        <div class="terminal-strip mono">
+          <span>status: <code>3 PWAs ativos no portfólio</code></span>
+          <span>foco: <code>qualidade • entrega enxuta • uso diário</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">// portfólio</span>
+          <h2>Três ferramentas, três rotinas reais</h2>
+          <p class="section-desc">
+            Cada aplicativo resolve um fluxo específico sem excesso de telas ou menus confusos.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="card-tag mono">01 // MOBILIDADE &amp; FROTA</span>
+              <h3>ManutCar</h3>
+              <p>
+                Gestão prática para motoristas de aplicativo e controle de veículos,
+                com plano gratuito para 1 veículo e expansão paga para mais veículos.
+              </p>
+              <ul class="features">
+                <li>Acompanhamento de manutenção e custos</li>
+                <li>Visão clara do dia a dia de operação</li>
+                <li>Gratuito para 1 veículo; pago para 2+</li>
+              </ul>
+            </div>
+            <a href="#" class="card-link mono">Abrir ManutCar -&gt;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag mono">02 // ESTÉTICA &amp; ATENDIMENTO</span>
+              <h3>MeuSalão</h3>
+              <p>
+                Organização ágil para salões, barbearias, nail designers e profissionais
+                autônomos que precisam de controle direto no celular ou balcão.
+              </p>
+              <ul class="features">
+                <li>Rotina de agenda e atendimentos</li>
+                <li>Controle financeiro simples do dia</li>
+                <li>Acesso rápido direto pelo navegador</li>
+              </ul>
+            </div>
+            <a href="#" class="card-link mono">Abrir MeuSalão -&gt;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag mono">03 // PRODUÇÃO &amp; ENCOMENDAS</span>
+              <h3>Forno &amp; Fila</h3>
+              <p>
+                Controle de cozinha e encomendas para quem produz sob demanda e precisa
+                organizar o que vai ao forno e a ordem das entregas.
+              </p>
+              <ul class="features">
+                <li>Fila de produção clara por pedido</li>
+                <li>Acompanhamento de encomendas e prazos</li>
+                <li>Menos improviso na correria diária</li>
+              </ul>
+            </div>
+            <a href="#" class="card-link mono">Abrir Forno &amp; Fila -&gt;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="abordagem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">// engenharia</span>
+          <h2>Feito para rodar leve e evoluir com critério</h2>
+          <p class="section-desc">
+            Experiência de infraestrutura e sistemas aplicada a produtos simples, estáveis e fáceis de usar.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="pillar">
+            <h3>Instala em segundos, sem loja pesada</h3>
+            <p>
+              Basta abrir o link no navegador do celular e adicionar à tela inicial para ter a experiência
+              de aplicativo sem consumir espaço excessivo.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Escopo enxuto, qualidade exigente</h3>
+            <p>
+              Nada de encher o sistema de funções que ninguém usa. Cada funcionalidade entra para resolver
+              uma dor concreta com estabilidade.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Linguagem simples para o dia a dia</h3>
+            <p>
+              Pensado para quem trabalha na rua, no salão ou na cozinha — com leitura rápida e navegação direta.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Evolução contínua</h3>
+            <p>
+              O portfólio cresce com base no uso real, mantendo base sólida e manutenção limpa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="mono">&gt; init --dev • @initdev.br</span>
+      <span>PWAs para autônomos e MEIs</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+                <li>Controle financeiro simples do dia</li>
+                <li>Acesso rápido direto pelo navegador</li>
+              </ul>
+            </div>
+            <a href="#" class="card-link mono">Abrir MeuSalão -&gt;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag mono">03 // PRODUÇÃO &amp; ENCOMENDAS</span>
+              <h3>Forno &amp; Fila</h3>
+              <p>
+                Controle de cozinha e encomendas para quem produz sob demanda e precisa
+                organizar o que vai ao forno e a ordem das entregas.
+              </p>
+              <ul class="features">
+                <li>Fila de produção clara por pedido</li>
+                <li>Acompanhamento de encomendas e prazos</li>
+                <li>Menos improviso na correria diária</li>
+              </ul>
+            </div>
+            <a href="#" class="card-link mono">Abrir Forno &amp; Fila -&gt;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="abordagem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">// engenharia</span>
+          <h2>Feito para rodar leve e evoluir com critério</h2>
+          <p class="section-desc">
+            Experiência de infraestrutura e sistemas aplicada a produtos simples, estáveis e fáceis de usar.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="pillar">
+            <h3>Instala em segundos, sem loja pesada</h3>
+            <p>
+              Basta abrir o link no navegador do celular e adicionar à tela inicial para ter a experiência
+              de aplicativo sem consumir espaço excessivo.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Escopo enxuto, qualidade exigente</h3>
+            <p>
+              Nada de encher o sistema de funções que ninguém usa. Cada funcionalidade entra para resolver
+              uma dor concreta com estabilidade.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Linguagem simples para o dia a dia</h3>
+            <p>
+              Pensado para quem trabalha na rua, no salão ou na cozinha — com leitura rápida e navegação direta.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3>Evolução contínua</h3>
+            <p>
+              O portfólio cresce com base no uso real, mantendo base sólida e manutenção limpa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="mono">&gt; init --dev • @initdev.br</span>
+      <span>PWAs para autônomos e MEIs</span>
+    </div>
+  </footer>
+</body>
+</html>
