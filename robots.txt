@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://initdevbr.com.br/sitemap.xml

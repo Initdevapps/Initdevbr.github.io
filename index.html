@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>&gt; init --dev | PWAs para autônomos e MEIs</title>
-  <meta name="description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs: ManutCar, MeuSalão e Forno &amp; Fila." />
+  <meta name="description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs: ManutCar, Cadeira e Caixa, Forno e Fila e Costura e Prazo." />
+  <meta name="theme-color" content="#080b0e" />
+  <link rel="canonical" href="https://initdevbr.com.br/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="> init --dev" />
+  <meta property="og:url" content="https://initdevbr.com.br/" />
+  <meta property="og:title" content="> init --dev | PWAs para autônomos e MEIs" />
+  <meta property="og:description" content="Sistemas leves e diretos para quem trabalha por conta: ManutCar, Cadeira e Caixa, Forno e Fila e Costura e Prazo." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="> init --dev | PWAs para autônomos e MEIs" />
+  <meta name="twitter:description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -13,6 +28,7 @@
       --bg: #080b0e;
       --surface: #0e1318;
       --surface-hover: #131a21;
+      --terminal-bg: #06090c;
       --border: #1e2933;
       --text: #e6edf3;
       --muted: #94a3b8;
@@ -37,6 +53,13 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 6px;
     }
 
     .mono {
@@ -74,6 +97,7 @@
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .cursor {
@@ -90,6 +114,12 @@
       50% {
         opacity: 0;
       }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
 
     .nav-links {
@@ -122,6 +152,12 @@
       transition: all 0.2s ease;
       cursor: pointer;
       border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.88rem;
     }
 
     .btn-primary {
@@ -238,10 +274,10 @@
       max-width: 640px;
     }
 
-    /* Apps Grid */
-    .grid-3 {
+    /* Grids */
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
@@ -261,15 +297,35 @@
       transform: translateY(-2px);
     }
 
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .card-tag {
       font-size: 0.78rem;
       color: var(--green);
-      margin-bottom: 12px;
       display: inline-block;
     }
 
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .card h3 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       margin-bottom: 10px;
     }
 
@@ -283,7 +339,7 @@
       list-style: none;
       border-top: 1px solid var(--border);
       padding-top: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       display: grid;
       gap: 8px;
       font-size: 0.88rem;
@@ -296,24 +352,76 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    .card-link {
-      color: var(--green);
+    /* Terminal Prompt CTA */
+    .cmd-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
+      color: var(--text);
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
     }
 
-    .card-link:hover {
-      text-decoration: underline;
+    .cmd-link:hover {
+      border-color: var(--green);
+      background: #0a100c;
+      box-shadow: 0 0 0 1px rgba(0, 255, 65, 0.15);
     }
 
-    /* Pillars */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+    .cmd-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
+    .cmd-prefix {
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cmd-text {
+      color: #d7ffe1;
+    }
+
+    .cmd-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1.05em;
+      background: var(--green);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.9s steps(1) infinite;
+      flex-shrink: 0;
+    }
+
+    .cmd-enter {
+      color: var(--muted);
+      font-size: 0.74rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cmd-link:hover .cmd-enter {
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    /* Install Guide & Pillars */
     .pillar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -331,9 +439,34 @@
       font-size: 0.93rem;
     }
 
+    .steps {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num {
+      color: var(--green);
+      font-size: 0.82rem;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+    }
+
     /* Footer */
     footer {
-      padding: 44px 0;
+      padding: 48px 0;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -343,11 +476,449 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-brand strong {
+      color: var(--green);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 16px;
     }
 
-    @media (max-width: 900px) {
-      .grid-3 {
+    .social-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--green);
+    }
+
+    /* Builder Banner */
+    .builder-banner {
+      margin-top: 28px;
+      background: linear-gradient(180deg, rgba(0, 255, 65, 0.06) 0%, var(--surface) 100%);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .builder-banner h3 {
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+
+    .builder-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Terminal Modal (40+ readable) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 9, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .term-window {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      background: #070b0f;
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 255, 65, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .term-header {
+      background: #0d131a;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .term-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #2b3642;
+    }
+
+    .term-dot.g {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+    }
+
+    .term-title {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .term-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .term-close:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .term-body {
+      padding: 24px;
+      overflow-y: auto;
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .term-step-label {
+      color: var(--green);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .term-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .term-history {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .term-history strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .term-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .term-opt {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #f1f5f9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+
+    .term-opt:hover {
+      border-color: var(--green);
+      background: #0d1911;
+      transform: translateY(-1px);
+    }
+
+    .term-custom-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .term-input {
+      flex: 1;
+      background: #0b1116;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 13px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .term-input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .term-log {
+      color: var(--green);
+      font-size: 0.96rem;
+      display: grid;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .term-progress {
+      width: 100%;
+      height: 8px;
+      background: #101820;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .term-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.55s ease;
+      box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    }
+
+    /* Interactive Mini Phone Preview */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 320px;
+      background: #05080b;
+      border: 2px solid #263442;
+      border-radius: 24px;
+      padding: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .phone-notch {
+      width: 72px;
+      height: 5px;
+      background: #1f2b36;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: #0d131a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .phone-appname {
+      color: var(--green);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 185px;
+    }
+
+    .phone-live {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .phone-screen {
+      min-height: 168px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      margin-bottom: 10px;
+    }
+
+    .phone-kpi {
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .phone-kpi strong {
+      color: var(--green);
+      font-size: 0.96rem;
+    }
+
+    .phone-item {
+      background: #0e141b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: #dbe4ee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phone-pill {
+      font-size: 0.7rem;
+      color: var(--green);
+      background: var(--green-dim);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .phone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .phone-tab {
+      background: #0d131a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .phone-tab.active,
+    .phone-tab:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: #0b180f;
+    }
+
+    .result-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .result-box h4 {
+      color: var(--green);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .result-screens {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .result-screens li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .brand-inline {
+      color: var(--green);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .result-pitch {
+      font-size: 1rem;
+      color: #e2e8f0;
+    }
+
+    .send-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .send-status {
+      font-size: 0.96rem;
+      padding: 12px 14px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .send-status.ok {
+      display: block;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .send-status.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .term-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -356,11 +927,23 @@
       .nav-links {
         display: none;
       }
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
       .hero {
         padding: 64px 0 52px;
+      }
+      .cmd-enter {
+        display: none;
+      }
+      .term-options {
+        grid-template-columns: 1fr;
+      }
+      .term-custom-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -369,11 +952,15 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand mono">&gt; init --dev<span class="cursor" aria-hidden="true"></span></a>
-      <nav class="nav-links">
-        <a href="#apps">Apps</a>
-        <a href="#abordagem">Como funciona</a>
-        <a href="#apps" class="btn btn-primary">Acessar PWAs</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#apps">Apps</a>
+          <a href="#instalar">Instalar</a>
+          <a href="#abordagem">Como funciona</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a href="#apps" class="btn btn-primary btn-sm">Acessar PWAs</a>
+      </div>
     </div>
   </header>
 
@@ -388,10 +975,10 @@
         </p>
         <div class="hero-actions">
           <a href="#apps" class="btn btn-primary">Conhecer os aplicativos</a>
-          <a href="#abordagem" class="btn btn-ghost">Por que PWA?</a>
+          <a href="#instalar" class="btn btn-ghost">Como instalar no celular</a>
         </div>
         <div class="terminal-strip mono">
-          <span>status: <code>3 PWAs ativos no portfólio</code></span>
+          <span>status: <code>4 PWAs ativos no portfólio</code></span>
           <span>foco: <code>qualidade • entrega enxuta • uso diário</code></span>
         </div>
       </div>
@@ -401,16 +988,21 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow mono">// portfólio</span>
-          <h2>Três ferramentas, três rotinas reais</h2>
+          <h2>Quatro ferramentas, quatro rotinas reais</h2>
           <p class="section-desc">
             Cada aplicativo resolve um fluxo específico sem excesso de telas ou menus confusos.
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <article class="card">
             <div>
-              <span class="card-tag mono">01 // MOBILIDADE &amp; FROTA</span>
+              <div class="card-top">
+                <span class="card-tag mono">01 // MOBILIDADE &amp; FROTA</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                </span>
+              </div>
               <h3>ManutCar</h3>
               <p>
                 Gestão prática para motoristas de aplicativo e controle de veículos,
@@ -422,16 +1014,27 @@
                 <li>Gratuito para 1 veículo; pago para 2+</li>
               </ul>
             </div>
-            <a href="#" class="card-link mono">Abrir ManutCar -&gt;</a>
+            <a href="https://manutcar.initdevbr.com.br" target="_blank" rel="noopener noreferrer" class="cmd-link mono" data-cmds="exec ./manutcar --start --frota|run ./manutcar --check-manutencao" aria-label="Abrir ManutCar">
+              <span class="cmd-prompt">
+                <span class="cmd-prefix">$</span>
+                <span class="cmd-text">exec ./manutcar --start --frota</span><span class="cmd-cursor" aria-hidden="true"></span>
+              </span>
+              <span class="cmd-enter">ENTER ↵</span>
+            </a>
           </article>
 
           <article class="card">
             <div>
-              <span class="card-tag mono">02 // ESTÉTICA &amp; ATENDIMENTO</span>
-              <h3>MeuSalão</h3>
+              <div class="card-top">
+                <span class="card-tag mono">02 // ESTÉTICA &amp; ATENDIMENTO</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+                </span>
+              </div>
+              <h3>Cadeira e Caixa</h3>
               <p>
                 Organização ágil para salões, barbearias, nail designers e profissionais
-                autônomos que precisam de controle direto no celular ou balcão.
+                autônomos que precisam de agenda e caixa direto no celular ou balcão.
               </p>
               <ul class="features">
                 <li>Rotina de agenda e atendimentos</li>
@@ -439,13 +1042,24 @@
                 <li>Acesso rápido direto pelo navegador</li>
               </ul>
             </div>
-            <a href="#" class="card-link mono">Abrir MeuSalão -&gt;</a>
+            <a href="https://cadeiraecaixa.initdevbr.com.br" target="_blank" rel="noopener noreferrer" class="cmd-link mono" data-cmds="spawn ./cadeira-e-caixa --agenda|open ./cadeira-e-caixa --caixa=hoje" aria-label="Abrir Cadeira e Caixa">
+              <span class="cmd-prompt">
+                <span class="cmd-prefix">$</span>
+                <span class="cmd-text">spawn ./cadeira-e-caixa --agenda</span><span class="cmd-cursor" aria-hidden="true"></span>
+              </span>
+              <span class="cmd-enter">ENTER ↵</span>
+            </a>
           </article>
 
           <article class="card">
             <div>
-              <span class="card-tag mono">03 // PRODUÇÃO &amp; ENCOMENDAS</span>
-              <h3>Forno &amp; Fila</h3>
+              <div class="card-top">
+                <span class="card-tag mono">03 // PRODUÇÃO &amp; ENCOMENDAS</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2-2.96 0-7-1-8 0 3.038-1.773 4.741-3 6-1.226 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.532-1.056-3.94-2-5-1.786 3-2.791 3-4 2z"/></svg>
+                </span>
+              </div>
+              <h3>Forno e Fila</h3>
               <p>
                 Controle de cozinha e encomendas para quem produz sob demanda e precisa
                 organizar o que vai ao forno e a ordem das entregas.
@@ -456,8 +1070,81 @@
                 <li>Menos improviso na correria diária</li>
               </ul>
             </div>
-            <a href="#" class="card-link mono">Abrir Forno &amp; Fila -&gt;</a>
+            <a href="https://fornoefila.initdevbr.com.br" target="_blank" rel="noopener noreferrer" class="cmd-link mono" data-cmds="run ./forno-e-fila --queue=live|watch ./forno-e-fila --pedidos" aria-label="Abrir Forno e Fila">
+              <span class="cmd-prompt">
+                <span class="cmd-prefix">$</span>
+                <span class="cmd-text">run ./forno-e-fila --queue=live</span><span class="cmd-cursor" aria-hidden="true"></span>
+              </span>
+              <span class="cmd-enter">ENTER ↵</span>
+            </a>
           </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-tag mono">04 // ATELIÊ &amp; CONFECÇÃO</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                </span>
+              </div>
+              <h3>Costura e Prazo</h3>
+              <p>
+                Controle de ajustes, peças sob medida e datas de entrega para costureiras,
+                alfaiates e ateliês que precisam manter cada pedido no prazo.
+              </p>
+              <ul class="features">
+                <li>Registro de clientes, peças e medidas</li>
+                <li>Prazos de prova e entrega sempre visíveis</li>
+                <li>Controle simples de sinais e recebimentos</li>
+              </ul>
+            </div>
+            <a href="https://costuraeprazo.initdevbr.com.br" target="_blank" rel="noopener noreferrer" class="cmd-link mono" data-cmds="init ./costura-e-prazo --atelier|sync ./costura-e-prazo --prazos" aria-label="Abrir Costura e Prazo">
+              <span class="cmd-prompt">
+                <span class="cmd-prefix">$</span>
+                <span class="cmd-text">init ./costura-e-prazo --atelier</span><span class="cmd-cursor" aria-hidden="true"></span>
+              </span>
+              <span class="cmd-enter">ENTER ↵</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="builder-banner">
+          <div>
+            <h3>Não encontrou o seu ramo?</h3>
+            <p>Responda 3 cliques no nosso terminal e veja o rascunho do seu aplicativo nascer em segundos.</p>
+          </div>
+          <button type="button" class="btn btn-primary mono" id="open-builder">&gt; Crie seu app!</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">// instalação</span>
+          <h2>Instale no celular em segundos</h2>
+          <p class="section-desc">
+            Todos os nossos sistemas são PWAs: funcionam como aplicativo direto na tela inicial, sem precisar baixar nada pesado da loja.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="pillar">
+            <h3>Android (Chrome)</h3>
+            <p>A instalação leva menos de 10 segundos direto pelo navegador.</p>
+            <ol class="steps">
+              <li><span class="step-num mono">01</span><span>Abra o link do aplicativo escolhido no <strong>Google Chrome</strong>.</span></li>
+              <li><span class="step-num mono">02</span><span>Toque no menu <strong>⋮</strong> (canto superior direito) e selecione <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</span></li>
+            </ol>
+          </div>
+          <div class="pillar">
+            <h3>iPhone (Safari)</h3>
+            <p>Fica com ícone próprio na tela de início, pronto para uso diário.</p>
+            <ol class="steps">
+              <li><span class="step-num mono">01</span><span>Abra o link do aplicativo escolhido no <strong>Safari</strong>.</span></li>
+              <li><span class="step-num mono">02</span><span>Toque no botão <strong>Compartilhar</strong> (ícone na barra inferior) e escolha <strong>Adicionar à Tela de Início</strong>.</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -490,7 +1177,7 @@
           <div class="pillar">
             <h3>Linguagem simples para o dia a dia</h3>
             <p>
-              Pensado para quem trabalha na rua, no salão ou na cozinha — com leitura rápida e navegação direta.
+              Pensado para quem trabalha na rua, no salão, na cozinha ou no ateliê — com leitura rápida e navegação direta.
             </p>
           </div>
           <div class="pillar">
@@ -504,11 +1191,465 @@
     </section>
   </main>
 
-  <footer>
+  <footer id="contato">
     <div class="container footer-inner">
-      <span class="mono">&gt; init --dev • @initdev.br</span>
-      <span>PWAs para autônomos e MEIs</span>
+      <div class="footer-brand">
+        <strong class="mono">&gt; init --dev</strong>
+        <span>PWAs para autônomos e MEIs</span>
+      </div>
+      <div class="social-links mono">
+        <a href="mailto:contato@initdevbr.com.br">contato@initdevbr.com.br</a>
+        <a href="https://www.instagram.com/initdev.br" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@Initdevbr" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.tiktok.com/@initdev.br" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://github.com/Initdevapps" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </footer>
+
+  <div class="modal-backdrop" id="builder-modal" role="dialog" aria-modal="true" aria-labelledby="builder-title">
+    <div class="term-window">
+      <div class="term-header">
+        <div class="term-dots" aria-hidden="true">
+          <span class="term-dot g"></span>
+          <span class="term-dot"></span>
+          <span class="term-dot"></span>
+        </div>
+        <span class="term-title mono" id="builder-title">init --create-app</span>
+        <button type="button" class="term-close mono" id="close-builder" aria-label="Fechar terminal">ESC ×</button>
+      </div>
+      <div class="term-body" id="builder-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const links = document.querySelectorAll('.cmd-link[data-cmds]');
+
+      links.forEach((link, idx) => {
+        const textEl = link.querySelector('.cmd-text');
+        const cmds = (link.getAttribute('data-cmds') || '').split('|').filter(Boolean);
+        if (!textEl || !cmds.length) return;
+
+        let cmdIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+        let paused = false;
+
+        textEl.textContent = '';
+
+        function loop() {
+          if (paused) {
+            setTimeout(loop, 200);
+            return;
+          }
+
+          const current = cmds[cmdIndex];
+
+          if (!deleting) {
+            charIndex += 1;
+            textEl.textContent = current.slice(0, charIndex);
+
+            if (charIndex >= current.length) {
+              deleting = true;
+              setTimeout(loop, 2400);
+              return;
+            }
+            setTimeout(loop, 45 + Math.random() * 45);
+          } else {
+            charIndex -= 1;
+            textEl.textContent = current.slice(0, charIndex);
+
+            if (charIndex <= 0) {
+              deleting = false;
+              cmdIndex = (cmdIndex + 1) % cmds.length;
+              setTimeout(loop, 400);
+              return;
+            }
+            setTimeout(loop, 24);
+          }
+        }
+
+        link.addEventListener('mouseenter', () => {
+          paused = true;
+          textEl.textContent = cmds[0];
+        });
+
+        link.addEventListener('mouseleave', () => {
+          cmdIndex = 0;
+          charIndex = cmds[0].length;
+          deleting = true;
+          paused = false;
+        });
+
+        setTimeout(loop, idx * 450);
+      });
+
+      /* Interactive "Crie seu app!" Terminal */
+      const modal = document.getElementById('builder-modal');
+      const body = document.getElementById('builder-body');
+      const openBtn = document.getElementById('open-builder');
+      const closeBtn = document.getElementById('close-builder');
+
+      const state = { ramo: '', dor: '', controle: '', nome: '' };
+
+      const RAMOS = [
+        'Eletricista / Técnico',
+        'Pet Shop / Banho e Tosa',
+        'Personal / Aulas',
+        'Marcenaria / Reformas',
+        'Jardinagem / Limpeza',
+        'Fotografia / Eventos'
+      ];
+
+      const DORES = [
+        'Agenda e horários',
+        'Orçamentos e pedidos',
+        'Controle de caixa',
+        'Prazos e entregas',
+        'Todos os itens acima'
+      ];
+
+      const CONTROLES = [
+        'Caderno / papel',
+        'WhatsApp',
+        'Planilha',
+        'De cabeça',
+        'Um pouco de tudo'
+      ];
+
+      function openModal() {
+        state.ramo = '';
+        state.dor = '';
+        state.controle = '';
+        state.nome = '';
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        renderStep1();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function renderHistory() {
+        const lines = [];
+        if (state.ramo) lines.push(`<div>$ ramo: <strong>${escapeHtml(state.ramo)}</strong></div>`);
+        if (state.dor) lines.push(`<div>$ prioridade: <strong>${escapeHtml(state.dor)}</strong></div>`);
+        if (state.controle) lines.push(`<div>$ controle_atual: <strong>${escapeHtml(state.controle)}</strong></div>`);
+        if (state.nome) lines.push(`<div>$ negocio: <strong>${escapeHtml(state.nome)}</strong></div>`);
+        return lines.length ? `<div class="term-history mono">${lines.join('')}</div>` : '';
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderStep1() {
+        body.innerHTML = `
+          <span class="term-step-label mono">// PASSO 1 DE 4</span>
+          <div class="term-question">Qual é o seu ramo ou trabalho?</div>
+          <div class="term-options">
+            ${RAMOS.map((r) => `<button type="button" class="term-opt" data-ramo="${r}">${r}</button>`).join('')}
+          </div>
+          <div class="term-custom-row">
+            <input type="text" class="term-input" id="custom-ramo" placeholder="Outro ramo? Digite aqui (ex: Fotógrafo)" maxlength="60" />
+            <button type="button" class="btn btn-primary" id="custom-ramo-btn">Continuar</button>
+          </div>
+        `;
+        body.querySelectorAll('[data-ramo]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.ramo = btn.getAttribute('data-ramo');
+            renderStep2();
+          });
+        });
+        const input = document.getElementById('custom-ramo');
+        const go = () => {
+          const val = (input.value || '').trim();
+          if (!val) {
+            input.focus();
+            return;
+          }
+          state.ramo = val;
+          renderStep2();
+        };
+        document.getElementById('custom-ramo-btn').addEventListener('click', go);
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+      }
+
+      function renderStep2() {
+        body.innerHTML = `
+          ${renderHistory()}
+          <span class="term-step-label mono">// PASSO 2 DE 4</span>
+          <div class="term-question">O que mais toma seu tempo hoje?</div>
+          <div class="term-options">
+            ${DORES.map((d) => `<button type="button" class="term-opt" data-dor="${d}">${d}</button>`).join('')}
+          </div>
+        `;
+        body.querySelectorAll('[data-dor]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.dor = btn.getAttribute('data-dor');
+            renderStep3();
+          });
+        });
+      }
+
+      function renderStep3() {
+        body.innerHTML = `
+          ${renderHistory()}
+          <span class="term-step-label mono">// PASSO 3 DE 4</span>
+          <div class="term-question">Como você controla isso hoje?</div>
+          <div class="term-options">
+            ${CONTROLES.map((c) => `<button type="button" class="term-opt" data-ctrl="${c}">${c}</button>`).join('')}
+          </div>
+        `;
+        body.querySelectorAll('[data-ctrl]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.controle = btn.getAttribute('data-ctrl');
+            renderStep4();
+          });
+        });
+      }
+
+      function renderStep4() {
+        body.innerHTML = `
+          ${renderHistory()}
+          <span class="term-step-label mono">// PASSO 4 DE 4 (OPCIONAL)</span>
+          <div class="term-question">Qual o nome do seu negócio ou o seu nome?</div>
+          <div class="term-custom-row">
+            <input type="text" class="term-input" id="biz-name" placeholder="Ex: Elétrica Silva, Pet da Ana..." maxlength="40" />
+            <button type="button" class="btn btn-primary" id="biz-go">Gerar app!</button>
+          </div>
+          <div class="term-actions">
+            <button type="button" class="btn btn-ghost" id="biz-skip">Pular esta etapa</button>
+          </div>
+        `;
+        const input = document.getElementById('biz-name');
+        input.focus();
+        const go = () => {
+          state.nome = (input.value || '').trim();
+          renderGenerating();
+        };
+        document.getElementById('biz-go').addEventListener('click', go);
+        document.getElementById('biz-skip').addEventListener('click', () => {
+          state.nome = '';
+          renderGenerating();
+        });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+      }
+
+      function buildBlueprint() {
+        const baseName = state.nome || state.ramo;
+        const slug = baseName
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'meu-negocio';
+
+        const screensByDor = {
+          'Agenda e horários': [
+            'Agenda do dia em 1 toque (sem conflito de horário)',
+            'Cadastro rápido de clientes com histórico de atendimentos',
+            'Lembrete pronto para enviar no WhatsApp do cliente',
+            'Resumo simples do que entrou no caixa hoje'
+          ],
+          'Orçamentos e pedidos': [
+            'Gerador de orçamento rápido direto do celular',
+            'Lista de pedidos abertos, aprovados e concluídos',
+            'Cadastro de serviços/produtos com preço salvo',
+            'Controle de sinais recebidos e valores a cobrar'
+          ],
+          'Controle de caixa': [
+            'Lançamento de entrada e saída em menos de 5 segundos',
+            'Saldo real do dia, da semana e do mês na tela inicial',
+            'Alertas de contas a receber e clientes pendentes',
+            'Separação clara entre dinheiro pessoal e do negócio'
+          ],
+          'Prazos e entregas': [
+            'Fila visual do que vence hoje, amanhã e na semana',
+            'Status de cada pedido (na fila, em produção, pronto)',
+            'Histórico do cliente com observações de cada entrega',
+            'Fechamento rápido do dia sem perder nenhum prazo'
+          ],
+          'Todos os itens acima': [
+            'Agenda do dia e fila de prazos na mesma tela inicial',
+            'Orçamentos e pedidos registrados em poucos toques',
+            'Controle de caixa simples (entradas, saídas e a receber)',
+            'Histórico completo de clientes sem depender de papel ou WhatsApp'
+          ]
+        };
+
+        const screens = screensByDor[state.dor] || screensByDor['Controle de caixa'];
+        const dorTexto = state.dor === 'Todos os itens acima'
+          ? 'agenda, pedidos, prazos e caixa em um só lugar'
+          : `"${state.dor.toLowerCase()}"`;
+        const pitch = `Segundo levantamentos do Sebrae, a falta de controle simples no dia a dia está entre os maiores gargalos de autônomos e MEIs. Quem trabalha com ${state.ramo} e ainda depende de ${state.controle.toLowerCase()} acaba perdendo tempo e dinheiro em retrabalho. Um PWA leve da > init --dev resolve ${dorTexto} direto no seu celular, sem mensalidade pesada e sem complicação.`;
+
+        return { slug, screens, pitch };
+      }
+
+      function renderGenerating() {
+        body.innerHTML = `
+          ${renderHistory()}
+          <div class="term-log mono" id="gen-log">
+            <div>[1/4] analisando rotina de ${escapeHtml(state.ramo)}...</div>
+          </div>
+          <div class="term-progress"><div class="term-progress-bar" id="gen-bar"></div></div>
+        `;
+        const log = document.getElementById('gen-log');
+        const bar = document.getElementById('gen-bar');
+        setTimeout(() => { bar.style.width = '25%'; }, 60);
+        setTimeout(() => {
+          log.innerHTML += `<div>[2/4] montando telas essenciais para ${escapeHtml(state.dor.toLowerCase())}...</div>`;
+          bar.style.width = '55%';
+        }, 780);
+        setTimeout(() => {
+          log.innerHTML += `<div>[3/4] gerando interface mobile leve (PWA)...</div>`;
+          bar.style.width = '82%';
+        }, 1620);
+        setTimeout(() => {
+          log.innerHTML += `<div>[4/4] preparando prévia interativa... [OK]</div>`;
+          bar.style.width = '100%';
+        }, 2400);
+        setTimeout(renderResult, 3100);
+      }
+
+      function buildPreviewTabs() {
+        const ramo = escapeHtml(state.ramo);
+        return [
+          {
+            label: 'Hoje',
+            html: `
+              <div class="phone-kpi"><span>Resumo • ${ramo}</span><strong class="mono">4 ativos</strong></div>
+              <div class="phone-item"><span>09:30 • Atendimento #104</span><span class="phone-pill mono">Confirmado</span></div>
+              <div class="phone-item"><span>14:00 • Entrega / Serviço #105</span><span class="phone-pill mono">No prazo</span></div>
+              <div class="phone-item"><span>16:30 • Orçamento pendente</span><span class="phone-pill mono">Aprovar</span></div>
+            `
+          },
+          {
+            label: 'Clientes',
+            html: `
+              <div class="phone-kpi"><span>Base de clientes</span><strong class="mono">38 salvos</strong></div>
+              <div class="phone-item"><span>Carlos M. • Último: ontem</span><span class="phone-pill mono">WhatsApp</span></div>
+              <div class="phone-item"><span>Ana Paula • Retorno em 7d</span><span class="phone-pill mono">VIP</span></div>
+              <div class="phone-item"><span>+ Novo cliente em 1 toque</span><span class="phone-pill mono">+ Add</span></div>
+            `
+          },
+          {
+            label: 'Caixa',
+            html: `
+              <div class="phone-kpi"><span>Saldo do dia</span><strong class="mono">R$ 640,00</strong></div>
+              <div class="phone-item"><span>Recebido via Pix</span><span class="phone-pill mono">+ R$ 480</span></div>
+              <div class="phone-item"><span>A receber hoje</span><span class="phone-pill mono">R$ 160</span></div>
+              <div class="phone-item"><span>Custos do dia</span><span class="phone-pill mono">- R$ 75</span></div>
+            `
+          }
+        ];
+      }
+
+      function renderResult() {
+        const bp = buildBlueprint();
+        const tabs = buildPreviewTabs();
+        const appTitle = state.nome ? escapeHtml(state.nome) : escapeHtml(bp.slug);
+        body.innerHTML = `
+          ${renderHistory()}
+          <div class="phone-wrap">
+            <div class="phone-frame" aria-label="Prévia interativa do aplicativo">
+              <div class="phone-notch"></div>
+              <div class="phone-topbar mono">
+                <span class="phone-appname">&gt; ${appTitle}</span>
+                <span class="phone-live">● PWA</span>
+              </div>
+              <div class="phone-screen" id="phone-screen">${tabs[0].html}</div>
+              <div class="phone-tabs">
+                ${tabs.map((t, i) => `<button type="button" class="phone-tab mono${i === 0 ? ' active' : ''}" data-tab="${i}">${t.label}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="result-box">
+            <h4 class="mono">$ ./${escapeHtml(bp.slug)} --telas-principais</h4>
+            <ul class="result-screens">
+              ${bp.screens.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="result-box">
+            <h4 class="mono">// por que isso muda o seu jogo</h4>
+            <p class="result-pitch">${escapeHtml(bp.pitch).replace('&gt; init --dev', '<span class="brand-inline mono">&gt; init --dev</span>')}</p>
+          </div>
+          <form class="send-form" id="idea-form">
+            <input type="text" class="term-input" id="idea-contact" placeholder="Seu WhatsApp ou e-mail (para te avisarmos quando sair)" required />
+            <div class="send-status mono" id="send-status"></div>
+            <div class="term-actions">
+              <button type="submit" class="btn btn-primary" id="send-btn">Enviar essa ideia para a &gt; init --dev</button>
+              <button type="button" class="btn btn-ghost" id="restart-btn">Fazer outro</button>
+            </div>
+          </form>
+        `;
+
+        const screenEl = document.getElementById('phone-screen');
+        body.querySelectorAll('.phone-tab').forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            const idx = Number(tabBtn.getAttribute('data-tab'));
+            body.querySelectorAll('.phone-tab').forEach((b) => b.classList.remove('active'));
+            tabBtn.classList.add('active');
+            screenEl.innerHTML = tabs[idx].html;
+          });
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', openModal);
+
+        document.getElementById('idea-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const contact = (document.getElementById('idea-contact').value || '').trim();
+          const statusEl = document.getElementById('send-status');
+          const sendBtn = document.getElementById('send-btn');
+
+          sendBtn.disabled = true;
+          sendBtn.textContent = 'Enviando...';
+          statusEl.className = 'send-status mono ok';
+          statusEl.textContent = '[..] Enviando sua ideia direto para contato@initdevbr.com.br...';
+
+          try {
+            const res = await fetch('https://formsubmit.co/ajax/contato@initdevbr.com.br', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                _subject: `Nova ideia de PWA: ${state.nome || state.ramo}`,
+                _template: 'table',
+                nome_negocio: state.nome || '(não informado)',
+                ramo: state.ramo,
+                maior_dor: state.dor,
+                controle_atual: state.controle,
+                contato_interessado: contact,
+                telas_sugeridas: bp.screens.join(' | ')
+              })
+            });
+
+            if (!res.ok) throw new Error('Falha no envio');
+            statusEl.className = 'send-status mono ok';
+            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
+            sendBtn.textContent = 'Enviado ✓';
+          } catch (err) {
+            statusEl.className = 'send-status mono err';
+            statusEl.textContent = '[ERRO] Não foi possível enviar agora. Tente novamente em instantes.';
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Tentar novamente';
+          }
+        });
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
