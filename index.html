@@ -1612,7 +1612,7 @@
           statusEl.textContent = '[..] Enviando sua ideia direto para contato@initdevbr.com.br...';
 
           try {
-            const res = await fetch('https://formsubmit.co/ajax/contato@initdevbr.com.br', {
+            const res = await fetch('https://formsubmit.co/ajax/065ebb8a49b13b70edb234e2fe0938a0', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -1621,6 +1621,7 @@
               body: JSON.stringify({
                 _subject: `Nova ideia de PWA: ${state.nome || state.ramo}`,
                 _template: 'table',
+                _captcha: 'false',
                 nome_negocio: state.nome || '(não informado)',
                 ramo: state.ramo,
                 maior_dor: state.dor,
