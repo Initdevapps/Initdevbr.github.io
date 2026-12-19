@@ -1525,21 +1525,349 @@
       }
 
       function buildPreviewTabs() {
+        const raw = `${state.ramo} ${state.nome}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const ramo = escapeHtml(state.ramo);
+
+        const profiles = [
+          {
+            match: /churras|espeto|espetinho|lanch|hamburg|pizza|acai|pastel|salgado|doce|bolo|cafe|restaur|bar|comida|bebida|padaria|sorvet/,
+            tabs: [
+              {
+                label: 'Pedidos',
+                html: `
+                  <div class="phone-kpi"><span>Fila do balcão</span><strong class="mono">6 pedidos</strong></div>
+                  <div class="phone-item"><span>#18 • 4 un. + acomp.</span><span class="phone-pill mono">Preparando</span></div>
+                  <div class="phone-item"><span>#19 • Combo completo</span><span class="phone-pill mono">Pronto</span></div>
+                  <div class="phone-item"><span>#20 • Retirada balcão</span><span class="phone-pill mono">Na fila</span></div>
+                `
+              },
+              {
+                label: 'Cardápio',
+                html: `
+                  <div class="phone-kpi"><span>Itens ativos</span><strong class="mono">14 itens</strong></div>
+                  <div class="phone-item"><span>Mais pedido da noite</span><span class="phone-pill mono">R$ 24,00</span></div>
+                  <div class="phone-item"><span>Combo família</span><span class="phone-pill mono">R$ 58,00</span></div>
+                  <div class="phone-item"><span>Bebidas • Estoque OK</span><span class="phone-pill mono">18 un.</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Vendas de hoje</span><strong class="mono">R$ 890,00</strong></div>
+                  <div class="phone-item"><span>Pix / Cartão</span><span class="phone-pill mono">+ R$ 710</span></div>
+                  <div class="phone-item"><span>Dinheiro no caixa</span><span class="phone-pill mono">+ R$ 180</span></div>
+                  <div class="phone-item"><span>Insumos do dia</span><span class="phone-pill mono">- R$ 240</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /personal|aula|professor|ingles|musica|pilates|yoga|treino|academia|reforco|instrutor/,
+            tabs: [
+              {
+                label: 'Agenda',
+                html: `
+                  <div class="phone-kpi"><span>Aulas de hoje</span><strong class="mono">6 alunos</strong></div>
+                  <div class="phone-item"><span>07:00 • Lucas (Treino A)</span><span class="phone-pill mono">Confirmado</span></div>
+                  <div class="phone-item"><span>08:30 • Carla (Avaliação)</span><span class="phone-pill mono">Em breve</span></div>
+                  <div class="phone-item"><span>18:00 • Bruno (Renovação)</span><span class="phone-pill mono">Lembrar</span></div>
+                `
+              },
+              {
+                label: 'Alunos',
+                html: `
+                  <div class="phone-kpi"><span>Alunos ativos</span><strong class="mono">22 ativos</strong></div>
+                  <div class="phone-item"><span>Lucas M. • Plano 3x/sem</span><span class="phone-pill mono">Em dia</span></div>
+                  <div class="phone-item"><span>Carla S. • Vence dia 20</span><span class="phone-pill mono">Cobrar</span></div>
+                  <div class="phone-item"><span>+ Novo aluno / ficha</span><span class="phone-pill mono">+ Add</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Recebido no mês</span><strong class="mono">R$ 4.850</strong></div>
+                  <div class="phone-item"><span>Mensalidades pagas</span><span class="phone-pill mono">19 / 22</span></div>
+                  <div class="phone-item"><span>A receber esta semana</span><span class="phone-pill mono">R$ 720</span></div>
+                  <div class="phone-item"><span>Avulsos / avaliações</span><span class="phone-pill mono">+ R$ 350</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /eletric|tecnico|encanad|ar condic|climatiz|manutenc|reparo|instalac|refriger/,
+            tabs: [
+              {
+                label: 'Chamados',
+                html: `
+                  <div class="phone-kpi"><span>Serviços de hoje</span><strong class="mono">4 visitas</strong></div>
+                  <div class="phone-item"><span>09:30 • Troca disjuntor</span><span class="phone-pill mono">Confirmado</span></div>
+                  <div class="phone-item"><span>14:00 • Visita técnica</span><span class="phone-pill mono">Em rota</span></div>
+                  <div class="phone-item"><span>16:30 • Instalação padrão</span><span class="phone-pill mono">Agendado</span></div>
+                `
+              },
+              {
+                label: 'Orçamentos',
+                html: `
+                  <div class="phone-kpi"><span>Orçamentos abertos</span><strong class="mono">3 ativos</strong></div>
+                  <div class="phone-item"><span>Apto 302 • Quadro novo</span><span class="phone-pill mono">Aprovado</span></div>
+                  <div class="phone-item"><span>Loja Centro • Revisão</span><span class="phone-pill mono">Aguardando</span></div>
+                  <div class="phone-item"><span>+ Gerar orçamento Pix</span><span class="phone-pill mono">+ Novo</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Saldo do dia</span><strong class="mono">R$ 680,00</strong></div>
+                  <div class="phone-item"><span>Mão de obra recebida</span><span class="phone-pill mono">+ R$ 520</span></div>
+                  <div class="phone-item"><span>A receber na entrega</span><span class="phone-pill mono">R$ 260</span></div>
+                  <div class="phone-item"><span>Materiais / peças</span><span class="phone-pill mono">- R$ 110</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /pet|banho|tosa|cachorr|gato|veterin|dog/,
+            tabs: [
+              {
+                label: 'Banho',
+                html: `
+                  <div class="phone-kpi"><span>Agenda pet hoje</span><strong class="mono">8 pets</strong></div>
+                  <div class="phone-item"><span>09:00 • Thor (Banho+Tosa)</span><span class="phone-pill mono">Pronto</span></div>
+                  <div class="phone-item"><span>10:30 • Mel (Banho)</span><span class="phone-pill mono">No banho</span></div>
+                  <div class="phone-item"><span>14:00 • Bob (Tosa hig.)</span><span class="phone-pill mono">Agendado</span></div>
+                `
+              },
+              {
+                label: 'Pacotes',
+                html: `
+                  <div class="phone-kpi"><span>Pacotes mensais</span><strong class="mono">16 ativos</strong></div>
+                  <div class="phone-item"><span>Thor • 3/4 banhos usados</span><span class="phone-pill mono">Renovar</span></div>
+                  <div class="phone-item"><span>Avisar tutor no WhatsApp</span><span class="phone-pill mono">1 toque</span></div>
+                  <div class="phone-item"><span>+ Cadastrar novo pet</span><span class="phone-pill mono">+ Add</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Caixa do dia</span><strong class="mono">R$ 740,00</strong></div>
+                  <div class="phone-item"><span>Banhos e tosas</span><span class="phone-pill mono">+ R$ 560</span></div>
+                  <div class="phone-item"><span>Ração / acessórios</span><span class="phone-pill mono">+ R$ 180</span></div>
+                  <div class="phone-item"><span>Pacotes a receber</span><span class="phone-pill mono">R$ 240</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /marcen|reform|pedreir|pintor|gesso|obra|moveis|serralh|vidrac/,
+            tabs: [
+              {
+                label: 'Obras',
+                html: `
+                  <div class="phone-kpi"><span>Projetos ativos</span><strong class="mono">3 obras</strong></div>
+                  <div class="phone-item"><span>Armário cozinha • Silva</span><span class="phone-pill mono">Em corte</span></div>
+                  <div class="phone-item"><span>Medição Apto 402 • 15h</span><span class="phone-pill mono">Hoje</span></div>
+                  <div class="phone-item"><span>Instalação painel • Sex</span><span class="phone-pill mono">No prazo</span></div>
+                `
+              },
+              {
+                label: 'Orçamentos',
+                html: `
+                  <div class="phone-kpi"><span>Propostas enviadas</span><strong class="mono">5 abertas</strong></div>
+                  <div class="phone-item"><span>Closet casal • R$ 4.200</span><span class="phone-pill mono">Sinal 50%</span></div>
+                  <div class="phone-item"><span>Reforma sala • R$ 1.850</span><span class="phone-pill mono">Aprovar</span></div>
+                  <div class="phone-item"><span>+ Novo orçamento</span><span class="phone-pill mono">+ Criar</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Saldo projetos</span><strong class="mono">R$ 3.450</strong></div>
+                  <div class="phone-item"><span>Sinais recebidos</span><span class="phone-pill mono">+ R$ 2.100</span></div>
+                  <div class="phone-item"><span>Saldo na entrega</span><span class="phone-pill mono">R$ 2.100</span></div>
+                  <div class="phone-item"><span>Material comprado</span><span class="phone-pill mono">- R$ 980</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /jardin|limpez|diarist|faxin|piscin|dedetiz/,
+            tabs: [
+              {
+                label: 'Visitas',
+                html: `
+                  <div class="phone-kpi"><span>Roteiro de hoje</span><strong class="mono">3 locais</strong></div>
+                  <div class="phone-item"><span>08:30 • Casa Jardins</span><span class="phone-pill mono">Concluído</span></div>
+                  <div class="phone-item"><span>13:30 • Condomínio Sul</span><span class="phone-pill mono">Em aberto</span></div>
+                  <div class="phone-item"><span>Amanhã • Retorno 15d</span><span class="phone-pill mono">Confirmar</span></div>
+                `
+              },
+              {
+                label: 'Clientes',
+                html: `
+                  <div class="phone-kpi"><span>Fixos e avulsos</span><strong class="mono">19 clientes</strong></div>
+                  <div class="phone-item"><span>Dona Helena • Quinzenal</span><span class="phone-pill mono">Fixo</span></div>
+                  <div class="phone-item"><span>Cond. Sul • Mensal</span><span class="phone-pill mono">Contrato</span></div>
+                  <div class="phone-item"><span>+ Agendar retorno</span><span class="phone-pill mono">+ Add</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Semana atual</span><strong class="mono">R$ 1.320</strong></div>
+                  <div class="phone-item"><span>Recebido via Pix</span><span class="phone-pill mono">+ R$ 1.050</span></div>
+                  <div class="phone-item"><span>A receber hoje</span><span class="phone-pill mono">R$ 270</span></div>
+                  <div class="phone-item"><span>Produtos / combustível</span><span class="phone-pill mono">- R$ 140</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /foto|video|evento|casament|buffet|dj|decorac|film/,
+            tabs: [
+              {
+                label: 'Eventos',
+                html: `
+                  <div class="phone-kpi"><span>Próximos eventos</span><strong class="mono">4 datas</strong></div>
+                  <div class="phone-item"><span>Sáb 19h • 15 anos Júlia</span><span class="phone-pill mono">Confirmado</span></div>
+                  <div class="phone-item"><span>Dom 10h • Ensaio família</span><span class="phone-pill mono">Sinal OK</span></div>
+                  <div class="phone-item"><span>Próx. Sáb • Casamento</span><span class="phone-pill mono">Checklist</span></div>
+                `
+              },
+              {
+                label: 'Entregas',
+                html: `
+                  <div class="phone-kpi"><span>Prazos de entrega</span><strong class="mono">3 galerias</strong></div>
+                  <div class="phone-item"><span>Ensaio Marina • 100%</span><span class="phone-pill mono">Enviar link</span></div>
+                  <div class="phone-item"><span>Casamento Pedro • 70%</span><span class="phone-pill mono">Em edição</span></div>
+                  <div class="phone-item"><span>Álbum impresso • Dia 24</span><span class="phone-pill mono">No prazo</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Mês atual</span><strong class="mono">R$ 5.400</strong></div>
+                  <div class="phone-item"><span>Sinais recebidos</span><span class="phone-pill mono">+ R$ 2.800</span></div>
+                  <div class="phone-item"><span>Saldo na entrega</span><span class="phone-pill mono">R$ 2.600</span></div>
+                  <div class="phone-item"><span>Custos de produção</span><span class="phone-pill mono">- R$ 450</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /psicolog|dentist|fisio|nutri|clinic|terap|massag|saude|medic|podolog/,
+            tabs: [
+              {
+                label: 'Agenda',
+                html: `
+                  <div class="phone-kpi"><span>Consultas de hoje</span><strong class="mono">7 horários</strong></div>
+                  <div class="phone-item"><span>09:00 • Fernanda R.</span><span class="phone-pill mono">Confirmada</span></div>
+                  <div class="phone-item"><span>10:30 • Marcos V.</span><span class="phone-pill mono">1ª sessão</span></div>
+                  <div class="phone-item"><span>14:00 • Lembrete Whats</span><span class="phone-pill mono">Enviar</span></div>
+                `
+              },
+              {
+                label: 'Pacientes',
+                html: `
+                  <div class="phone-kpi"><span>Prontuário rápido</span><strong class="mono">34 ativos</strong></div>
+                  <div class="phone-item"><span>Fernanda • Retorno sem.</span><span class="phone-pill mono">Em dia</span></div>
+                  <div class="phone-item"><span>Histórico de sessões</span><span class="phone-pill mono">1 toque</span></div>
+                  <div class="phone-item"><span>+ Novo paciente</span><span class="phone-pill mono">+ Add</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Recebido hoje</span><strong class="mono">R$ 980,00</strong></div>
+                  <div class="phone-item"><span>Sessões particulares</span><span class="phone-pill mono">+ R$ 840</span></div>
+                  <div class="phone-item"><span>Pacotes pendentes</span><span class="phone-pill mono">R$ 320</span></div>
+                  <div class="phone-item"><span>Recibo pronto</span><span class="phone-pill mono">Gerar</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /oficina|mecan|funilar|lava|jato|moto|auto|borrach/,
+            tabs: [
+              {
+                label: 'Pátio',
+                html: `
+                  <div class="phone-kpi"><span>Veículos no pátio</span><strong class="mono">5 OS</strong></div>
+                  <div class="phone-item"><span>Onix • Revisão + Freio</span><span class="phone-pill mono">Em serviço</span></div>
+                  <div class="phone-item"><span>HB20 • Higienização</span><span class="phone-pill mono">Pronto</span></div>
+                  <div class="phone-item"><span>CG 160 • Troca óleo</span><span class="phone-pill mono">Aguardando</span></div>
+                `
+              },
+              {
+                label: 'Orçamentos',
+                html: `
+                  <div class="phone-kpi"><span>Aprovação rápida</span><strong class="mono">2 abertos</strong></div>
+                  <div class="phone-item"><span>Enviar OS no WhatsApp</span><span class="phone-pill mono">1 toque</span></div>
+                  <div class="phone-item"><span>Histórico por placa</span><span class="phone-pill mono">Salvo</span></div>
+                  <div class="phone-item"><span>+ Nova ordem (OS)</span><span class="phone-pill mono">+ Abrir</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Faturamento hoje</span><strong class="mono">R$ 1.240</strong></div>
+                  <div class="phone-item"><span>Serviços finalizados</span><span class="phone-pill mono">+ R$ 960</span></div>
+                  <div class="phone-item"><span>A receber na retirada</span><span class="phone-pill mono">R$ 280</span></div>
+                  <div class="phone-item"><span>Peças / insumos</span><span class="phone-pill mono">- R$ 310</span></div>
+                `
+              }
+            ]
+          },
+          {
+            match: /loja|roupa|brecho|acessor|venda|sacoleir|cosmet|perfum|calca|tenis/,
+            tabs: [
+              {
+                label: 'Vendas',
+                html: `
+                  <div class="phone-kpi"><span>Vendas de hoje</span><strong class="mono">9 pedidos</strong></div>
+                  <div class="phone-item"><span>#42 • Juliana (Pix)</span><span class="phone-pill mono">Pago</span></div>
+                  <div class="phone-item"><span>#43 • Entrega motoboy</span><span class="phone-pill mono">Separado</span></div>
+                  <div class="phone-item"><span>#44 • Fiado / parcela</span><span class="phone-pill mono">Dia 25</span></div>
+                `
+              },
+              {
+                label: 'Estoque',
+                html: `
+                  <div class="phone-kpi"><span>Produtos ativos</span><strong class="mono">64 itens</strong></div>
+                  <div class="phone-item"><span>Alerta: 3 itens acabando</span><span class="phone-pill mono">Repor</span></div>
+                  <div class="phone-item"><span>Catálogo p/ WhatsApp</span><span class="phone-pill mono">Pronto</span></div>
+                  <div class="phone-item"><span>+ Cadastrar produto</span><span class="phone-pill mono">+ Add</span></div>
+                `
+              },
+              {
+                label: 'Caixa',
+                html: `
+                  <div class="phone-kpi"><span>Caixa do dia</span><strong class="mono">R$ 1.180</strong></div>
+                  <div class="phone-item"><span>Recebido à vista</span><span class="phone-pill mono">+ R$ 890</span></div>
+                  <div class="phone-item"><span>Parcelas a receber</span><span class="phone-pill mono">R$ 540</span></div>
+                  <div class="phone-item"><span>Reposição estoque</span><span class="phone-pill mono">- R$ 320</span></div>
+                `
+              }
+            ]
+          }
+        ];
+
+        const matched = profiles.find((p) => p.match.test(raw));
+        if (matched) return matched.tabs;
+
         return [
           {
             label: 'Hoje',
             html: `
-              <div class="phone-kpi"><span>Resumo • ${ramo}</span><strong class="mono">4 ativos</strong></div>
+              <div class="phone-kpi"><span>Rotina • ${ramo}</span><strong class="mono">4 ativos</strong></div>
               <div class="phone-item"><span>09:30 • Atendimento #104</span><span class="phone-pill mono">Confirmado</span></div>
-              <div class="phone-item"><span>14:00 • Entrega / Serviço #105</span><span class="phone-pill mono">No prazo</span></div>
+              <div class="phone-item"><span>14:00 • Serviço / Entrega #105</span><span class="phone-pill mono">No prazo</span></div>
               <div class="phone-item"><span>16:30 • Orçamento pendente</span><span class="phone-pill mono">Aprovar</span></div>
             `
           },
           {
             label: 'Clientes',
             html: `
-              <div class="phone-kpi"><span>Base de clientes</span><strong class="mono">38 salvos</strong></div>
+              <div class="phone-kpi"><span>Base • ${ramo}</span><strong class="mono">38 salvos</strong></div>
               <div class="phone-item"><span>Carlos M. • Último: ontem</span><span class="phone-pill mono">WhatsApp</span></div>
               <div class="phone-item"><span>Ana Paula • Retorno em 7d</span><span class="phone-pill mono">VIP</span></div>
               <div class="phone-item"><span>+ Novo cliente em 1 toque</span><span class="phone-pill mono">+ Add</span></div>
