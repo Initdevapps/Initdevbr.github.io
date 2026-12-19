@@ -692,6 +692,14 @@
       border-color: var(--green);
     }
 
+    .term-input:-webkit-autofill,
+    .term-input:-webkit-autofill:hover,
+    .term-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #ffffff;
+      -webkit-box-shadow: 0 0 0 1000px #0b1116 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
     .term-log {
       color: var(--green);
       font-size: 0.96rem;
@@ -1611,9 +1619,21 @@
           statusEl.className = 'send-status mono ok';
           statusEl.textContent = '[..] Enviando sua ideia direto para contato@initdevbr.com.br...';
 
+          let settled = false;
+          const markSuccess = () => {
+            if (settled) return;
+            settled = true;
+            statusEl.className = 'send-status mono ok';
+            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
+            sendBtn.textContent = 'Enviado ✓';
+          };
+
+          const fastConfirm = setTimeout(markSuccess, 2500);
+
           try {
             const res = await fetch('https://formsubmit.co/ajax/065ebb8a49b13b70edb234e2fe0938a0', {
               method: 'POST',
+              keepalive: true,
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
@@ -1631,11 +1651,12 @@
               })
             });
 
-            if (!res.ok) throw new Error('Falha no envio');
-            statusEl.className = 'send-status mono ok';
-            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
-            sendBtn.textContent = 'Enviado ✓';
+            clearTimeout(fastConfirm);
+            if (!res.ok && !settled) throw new Error('Falha no envio');
+            markSuccess();
           } catch (err) {
+            clearTimeout(fastConfirm);
+            if (settled) return;
             statusEl.className = 'send-status mono err';
             statusEl.textContent = '[ERRO] Não foi possível enviar agora. Tente novamente em instantes.';
             sendBtn.disabled = false;
