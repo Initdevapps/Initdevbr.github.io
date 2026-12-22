@@ -959,6 +959,10 @@
       html {
         scroll-behavior: auto;
       }
+      .cursor,
+      .cmd-cursor {
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -1125,7 +1129,7 @@
         <div class="builder-banner">
           <div>
             <h3>Não encontrou o seu ramo?</h3>
-            <p>Responda 3 cliques no nosso terminal e veja o rascunho do seu aplicativo nascer em segundos.</p>
+            <p>Em poucos cliques no nosso terminal, veja o rascunho do seu aplicativo nascer em segundos.</p>
           </div>
           <button type="button" class="btn btn-primary mono" id="open-builder">&gt; Crie seu app!</button>
         </div>
@@ -1217,6 +1221,8 @@
         <a href="https://www.youtube.com/@Initdevbr" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://www.tiktok.com/@initdev.br" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a href="https://github.com/Initdevapps" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
       </div>
     </div>
   </footer>
@@ -1238,66 +1244,69 @@
 
   <script>
     (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const links = document.querySelectorAll('.cmd-link[data-cmds]');
 
-      links.forEach((link, idx) => {
-        const textEl = link.querySelector('.cmd-text');
-        const cmds = (link.getAttribute('data-cmds') || '').split('|').filter(Boolean);
-        if (!textEl || !cmds.length) return;
+      if (!prefersReducedMotion) {
+        links.forEach((link, idx) => {
+          const textEl = link.querySelector('.cmd-text');
+          const cmds = (link.getAttribute('data-cmds') || '').split('|').filter(Boolean);
+          if (!textEl || !cmds.length) return;
 
-        let cmdIndex = 0;
-        let charIndex = 0;
-        let deleting = false;
-        let paused = false;
+          let cmdIndex = 0;
+          let charIndex = 0;
+          let deleting = false;
+          let paused = false;
 
-        textEl.textContent = '';
+          textEl.textContent = '';
 
-        function loop() {
-          if (paused) {
-            setTimeout(loop, 200);
-            return;
-          }
-
-          const current = cmds[cmdIndex];
-
-          if (!deleting) {
-            charIndex += 1;
-            textEl.textContent = current.slice(0, charIndex);
-
-            if (charIndex >= current.length) {
-              deleting = true;
-              setTimeout(loop, 2400);
+          function loop() {
+            if (paused) {
+              setTimeout(loop, 200);
               return;
             }
-            setTimeout(loop, 45 + Math.random() * 45);
-          } else {
-            charIndex -= 1;
-            textEl.textContent = current.slice(0, charIndex);
 
-            if (charIndex <= 0) {
-              deleting = false;
-              cmdIndex = (cmdIndex + 1) % cmds.length;
-              setTimeout(loop, 400);
-              return;
+            const current = cmds[cmdIndex];
+
+            if (!deleting) {
+              charIndex += 1;
+              textEl.textContent = current.slice(0, charIndex);
+
+              if (charIndex >= current.length) {
+                deleting = true;
+                setTimeout(loop, 2400);
+                return;
+              }
+              setTimeout(loop, 45 + Math.random() * 45);
+            } else {
+              charIndex -= 1;
+              textEl.textContent = current.slice(0, charIndex);
+
+              if (charIndex <= 0) {
+                deleting = false;
+                cmdIndex = (cmdIndex + 1) % cmds.length;
+                setTimeout(loop, 400);
+                return;
+              }
+              setTimeout(loop, 24);
             }
-            setTimeout(loop, 24);
           }
-        }
 
-        link.addEventListener('mouseenter', () => {
-          paused = true;
-          textEl.textContent = cmds[0];
+          link.addEventListener('mouseenter', () => {
+            paused = true;
+            textEl.textContent = cmds[0];
+          });
+
+          link.addEventListener('mouseleave', () => {
+            cmdIndex = 0;
+            charIndex = cmds[0].length;
+            deleting = true;
+            paused = false;
+          });
+
+          setTimeout(loop, idx * 450);
         });
-
-        link.addEventListener('mouseleave', () => {
-          cmdIndex = 0;
-          charIndex = cmds[0].length;
-          deleting = true;
-          paused = false;
-        });
-
-        setTimeout(loop, idx * 450);
-      });
+      }
 
       /* Interactive "Crie seu app!" Terminal */
       const modal = document.getElementById('builder-modal');
@@ -1306,6 +1315,12 @@
       const closeBtn = document.getElementById('close-builder');
 
       const state = { ramo: '', dor: '', controle: '', nome: '' };
+      let genTimers = [];
+
+      function clearGenTimers() {
+        genTimers.forEach((id) => clearTimeout(id));
+        genTimers = [];
+      }
 
       const RAMOS = [
         'Eletricista / Técnico',
@@ -1333,6 +1348,7 @@
       ];
 
       function openModal() {
+        clearGenTimers();
         state.ramo = '';
         state.dor = '';
         state.controle = '';
@@ -1340,11 +1356,14 @@
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
         renderStep1();
+        closeBtn.focus();
       }
 
       function closeModal() {
+        clearGenTimers();
         modal.classList.remove('open');
         document.body.style.overflow = '';
+        openBtn.focus();
       }
 
       function renderHistory() {
@@ -1400,12 +1419,19 @@
           <div class="term-options">
             ${DORES.map((d) => `<button type="button" class="term-opt" data-dor="${d}">${d}</button>`).join('')}
           </div>
+          <div class="term-actions">
+            <button type="button" class="btn btn-ghost" id="back-step1">← Voltar</button>
+          </div>
         `;
         body.querySelectorAll('[data-dor]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.dor = btn.getAttribute('data-dor');
             renderStep3();
           });
+        });
+        document.getElementById('back-step1').addEventListener('click', () => {
+          state.dor = '';
+          renderStep1();
         });
       }
 
@@ -1417,12 +1443,19 @@
           <div class="term-options">
             ${CONTROLES.map((c) => `<button type="button" class="term-opt" data-ctrl="${c}">${c}</button>`).join('')}
           </div>
+          <div class="term-actions">
+            <button type="button" class="btn btn-ghost" id="back-step2">← Voltar</button>
+          </div>
         `;
         body.querySelectorAll('[data-ctrl]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.controle = btn.getAttribute('data-ctrl');
             renderStep4();
           });
+        });
+        document.getElementById('back-step2').addEventListener('click', () => {
+          state.controle = '';
+          renderStep2();
         });
       }
 
@@ -1436,6 +1469,7 @@
             <button type="button" class="btn btn-primary" id="biz-go">Gerar app!</button>
           </div>
           <div class="term-actions">
+            <button type="button" class="btn btn-ghost" id="back-step3">← Voltar</button>
             <button type="button" class="btn btn-ghost" id="biz-skip">Pular esta etapa</button>
           </div>
         `;
@@ -1446,6 +1480,10 @@
           renderGenerating();
         };
         document.getElementById('biz-go').addEventListener('click', go);
+        document.getElementById('back-step3').addEventListener('click', () => {
+          state.nome = '';
+          renderStep3();
+        });
         document.getElementById('biz-skip').addEventListener('click', () => {
           state.nome = '';
           renderGenerating();
@@ -1505,6 +1543,7 @@
       }
 
       function renderGenerating() {
+        clearGenTimers();
         body.innerHTML = `
           ${renderHistory()}
           <div class="term-log mono" id="gen-log">
@@ -1514,20 +1553,20 @@
         `;
         const log = document.getElementById('gen-log');
         const bar = document.getElementById('gen-bar');
-        setTimeout(() => { bar.style.width = '25%'; }, 60);
-        setTimeout(() => {
+        genTimers.push(setTimeout(() => { bar.style.width = '25%'; }, 60));
+        genTimers.push(setTimeout(() => {
           log.innerHTML += `<div>[2/4] montando telas essenciais para ${escapeHtml(state.dor.toLowerCase())}...</div>`;
           bar.style.width = '55%';
-        }, 780);
-        setTimeout(() => {
+        }, 780));
+        genTimers.push(setTimeout(() => {
           log.innerHTML += `<div>[3/4] gerando interface mobile leve (PWA)...</div>`;
           bar.style.width = '82%';
-        }, 1620);
-        setTimeout(() => {
+        }, 1620));
+        genTimers.push(setTimeout(() => {
           log.innerHTML += `<div>[4/4] preparando prévia interativa... [OK]</div>`;
           bar.style.width = '100%';
-        }, 2400);
-        setTimeout(renderResult, 3100);
+        }, 2400));
+        genTimers.push(setTimeout(renderResult, 3100));
       }
 
       function buildPreviewTabs() {
@@ -1953,21 +1992,13 @@
           statusEl.className = 'send-status mono ok';
           statusEl.textContent = '[..] Enviando sua ideia direto para contato@initdevbr.com.br...';
 
-          let settled = false;
-          const markSuccess = () => {
-            if (settled) return;
-            settled = true;
-            statusEl.className = 'send-status mono ok';
-            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
-            sendBtn.textContent = 'Enviado ✓';
-          };
-
-          const fastConfirm = setTimeout(markSuccess, 2500);
+          const controller = new AbortController();
+          const reqTimeout = setTimeout(() => controller.abort(), 12000);
 
           try {
             const res = await fetch('https://formsubmit.co/ajax/065ebb8a49b13b70edb234e2fe0938a0', {
               method: 'POST',
-              keepalive: true,
+              signal: controller.signal,
               headers: {
                 'Content-Type': 'application/json',
                 'Accept': 'application/json'
@@ -1985,12 +2016,13 @@
               })
             });
 
-            clearTimeout(fastConfirm);
-            if (!res.ok && !settled) throw new Error('Falha no envio');
-            markSuccess();
+            clearTimeout(reqTimeout);
+            if (!res.ok) throw new Error('Falha no envio');
+            statusEl.className = 'send-status mono ok';
+            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
+            sendBtn.textContent = 'Enviado ✓';
           } catch (err) {
-            clearTimeout(fastConfirm);
-            if (settled) return;
+            clearTimeout(reqTimeout);
             statusEl.className = 'send-status mono err';
             statusEl.textContent = '[ERRO] Não foi possível enviar agora. Tente novamente em instantes.';
             sendBtn.disabled = false;
