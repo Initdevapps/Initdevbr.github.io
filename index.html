@@ -955,6 +955,93 @@
       }
     }
 
+    /* Feedbacks */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .feedback-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-stars {
+      color: #fbbf24;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+
+    .feedback-app {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .feedback-text {
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .feedback-author strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .feedback-author span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .feedback-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .feedback-empty p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.96rem;
+    }
+
+    .feedback-cta {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .feedback-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1232,6 +1319,24 @@
               O portfólio cresce com base no uso real, mantendo base sólida e manutenção limpa.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedbacks">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow mono">// quem usa na prática</span>
+          <h2>Feedbacks de quem já trocou o caderninho</h2>
+          <p class="section-desc">
+            Relatos reais de autônomos e MEIs que usam os sistemas da &gt; init --dev no dia a dia.
+          </p>
+        </div>
+
+        <div id="feedbacks-container"></div>
+
+        <div class="feedback-cta" id="feedbacks-cta" style="display:none;">
+          <a href="avaliar.html" class="btn btn-ghost btn-sm">Já usa um dos apps? Deixe seu feedback &rarr;</a>
         </div>
       </div>
     </section>
@@ -2065,6 +2170,60 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
       });
+    })();
+
+    (function () {
+      const container = document.getElementById('feedbacks-container');
+      const cta = document.getElementById('feedbacks-cta');
+      if (!container) return;
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderEmpty() {
+        container.innerHTML = `
+          <div class="feedback-empty">
+            <p>Já está usando o ManutCar, Cadeira e Caixa, Forno e Fila, Costura e Prazo ou Balcão &amp; Rota? Conte como tem sido na prática — os melhores relatos aparecem aqui.</p>
+            <a href="avaliar.html" class="btn btn-primary btn-sm">Enviar meu feedback</a>
+          </div>
+        `;
+      }
+
+      fetch('feedbacks.json', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : []))
+        .then((items) => {
+          if (!Array.isArray(items) || items.length === 0) {
+            renderEmpty();
+            return;
+          }
+
+          container.innerHTML = `<div class="feedback-grid">${items.map((item) => {
+            const nota = Math.max(1, Math.min(5, Number(item.nota) || 5));
+            const stars = '★'.repeat(nota) + '☆'.repeat(5 - nota);
+            return `
+              <article class="feedback-card">
+                <div>
+                  <div class="feedback-top">
+                    <span class="feedback-stars" aria-label="${nota} de 5 estrelas">${stars}</span>
+                    ${item.app ? `<span class="feedback-app mono">${esc(item.app)}</span>` : ''}
+                  </div>
+                  <p class="feedback-text" style="margin-top:14px;">“${esc(item.texto)}”</p>
+                </div>
+                <div class="feedback-author">
+                  <strong>${esc(item.nome)}</strong>
+                  ${item.negocio ? `<span>${esc(item.negocio)}</span>` : ''}
+                </div>
+              </article>
+            `;
+          }).join('')}</div>`;
+          if (cta) cta.style.display = 'flex';
+        })
+        .catch(renderEmpty);
     })();
   </script>
 </body>
