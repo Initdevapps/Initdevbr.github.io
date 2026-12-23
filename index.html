@@ -522,6 +522,15 @@
       color: var(--green);
     }
 
+    .footer-copy {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
     /* Builder Banner */
     .builder-banner {
       margin-top: 28px;
@@ -1382,6 +1391,9 @@
         <a href="termos.html">Termos</a>
       </div>
     </div>
+    <div class="container">
+      <p class="footer-copy mono">&copy; <span id="copy-year">2026</span> &gt; init --dev — Todos os direitos reservados.</p>
+    </div>
   </footer>
 
   <div class="modal-backdrop" id="builder-modal" role="dialog" aria-modal="true" aria-labelledby="builder-title">
@@ -2197,6 +2209,9 @@
     })();
 
     (function () {
+      const yearEl = document.getElementById('copy-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
       const container = document.getElementById('feedbacks-container');
       const cta = document.getElementById('feedbacks-cta');
       if (!container) return;
