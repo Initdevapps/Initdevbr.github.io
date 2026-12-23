@@ -301,10 +301,11 @@
           <select id="app" required>
             <option value="">Selecione o app...</option>
             <option value="ManutCar">ManutCar — Motoristas de aplicativo</option>
-            <option value="Cadeira e Caixa">Cadeira e Caixa — Salões e barbearias</option>
-            <option value="Forno e Fila">Forno e Fila — Salgados por encomenda e cozinhas</option>
-            <option value="Costura e Prazo">Costura e Prazo — Ateliês e costureiras</option>
+            <option value="Cadeira & Caixa">Cadeira &amp; Caixa — Salões e barbearias</option>
+            <option value="Forno & Fila">Forno &amp; Fila — Salgados por encomenda e cozinhas</option>
+            <option value="Costura & Prazo">Costura &amp; Prazo — Ateliês e costureiras</option>
             <option value="Balcão & Rota">Balcão &amp; Rota — Lanchonetes, balcão e entregas</option>
+            <option value="Orça & Fecha">Orça &amp; Fecha — Prestadores de serviços e orçamentos</option>
             <option value="Outro / Site">Outro</option>
           </select>
         </div>
@@ -357,10 +358,11 @@
       const appParam = (params.get('app') || '').toLowerCase().trim();
       const appMap = {
         manutcar: 'ManutCar',
-        cadeiraecaixa: 'Cadeira e Caixa',
-        fornoefila: 'Forno e Fila',
-        costuraeprazo: 'Costura e Prazo',
-        balcaoerota: 'Balcão & Rota'
+        cadeiraecaixa: 'Cadeira & Caixa',
+        fornoefila: 'Forno & Fila',
+        costuraeprazo: 'Costura & Prazo',
+        balcaoerota: 'Balcão & Rota',
+        orcaefecha: 'Orça & Fecha'
       };
       const appSelect = document.getElementById('app');
       if (appMap[appParam]) {
