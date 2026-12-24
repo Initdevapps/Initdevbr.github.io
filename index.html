@@ -6,6 +6,8 @@
   <title>&gt; init --dev | PWAs para autônomos e MEIs</title>
   <meta name="description" content="Aplicativos web progressivos (PWAs) leves e práticos para autônomos e MEIs: ManutCar, Cadeira &amp; Caixa, Forno &amp; Fila, Costura &amp; Prazo, Balcão &amp; Rota, Orça &amp; Fecha e Vidro &amp; Ferro." />
   <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
   <link rel="canonical" href="https://initdevbr.com.br/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -2185,6 +2187,7 @@
             <p class="result-pitch">${escapeHtml(bp.pitch).replace('&gt; init --dev', '<span class="brand-inline mono">&gt; init --dev</span>')}</p>
           </div>
           <form class="send-form" id="idea-form">
+            <input type="text" name="_honey" id="idea-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;" />
             <input type="text" class="term-input" id="idea-contact" placeholder="Seu WhatsApp ou e-mail (para te avisarmos quando sair)" required />
             <div class="send-status mono" id="send-status"></div>
             <div class="term-actions">
@@ -2209,8 +2212,17 @@
         document.getElementById('idea-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const contact = (document.getElementById('idea-contact').value || '').trim();
+          const honey = (document.getElementById('idea-honey')?.value || '').trim();
           const statusEl = document.getElementById('send-status');
           const sendBtn = document.getElementById('send-btn');
+
+          if (honey) {
+            statusEl.className = 'send-status mono ok';
+            statusEl.textContent = '[OK] Ideia enviada com sucesso para contato@initdevbr.com.br! Obrigado.';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Enviado ✓';
+            return;
+          }
 
           sendBtn.disabled = true;
           sendBtn.textContent = 'Enviando...';
@@ -2232,6 +2244,7 @@
                 _subject: `Nova ideia de PWA: ${state.nome || state.ramo}`,
                 _template: 'table',
                 _captcha: 'false',
+                _honey: '',
                 nome_negocio: state.nome || '(não informado)',
                 ramo: state.ramo,
                 maior_dor: state.dor,

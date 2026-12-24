@@ -6,6 +6,8 @@
   <title>Avaliar app | &gt; init --dev</title>
   <meta name="description" content="Conte como os aplicativos da > init --dev estão ajudando no seu dia a dia." />
   <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co;" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -273,6 +275,15 @@
 
     .btn-ghost:hover { border-color: #2f3e4d; }
 
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     @media (max-width: 560px) {
       .row-2 { grid-template-columns: 1fr; }
       .card { padding: 20px; }
@@ -296,6 +307,7 @@
 
     <div class="card" id="form-card">
       <form id="feedback-form">
+        <input type="text" name="_honey" id="honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="field">
           <label for="app">Qual aplicativo você usa?</label>
           <select id="app" required>
@@ -393,6 +405,27 @@
       const statusEl = document.getElementById('status');
       const submitBtn = document.getElementById('submit-btn');
       const formCard = document.getElementById('form-card');
+      const loadedAt = Date.now();
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m]));
+      }
+
+      function renderSuccess(nome, app) {
+        formCard.innerHTML = `
+          <div class="success-box">
+            <h2 class="mono">[OK] Feedback recebido!</h2>
+            <p>Muito obrigado, <strong>${escapeHtml(nome)}</strong>! Sua opinião faz muita diferença para continuarmos evoluindo o <strong>${escapeHtml(app)}</strong>.</p>
+            <a href="index.html" class="btn-ghost">Voltar para &gt; init --dev</a>
+          </div>
+        `;
+      }
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -401,8 +434,14 @@
         const nome = document.getElementById('nome').value.trim();
         const negocio = document.getElementById('negocio').value.trim();
         const autoriza = document.getElementById('autoriza').checked;
+        const honey = (document.getElementById('honey')?.value || '').trim();
 
         if (!app || !texto || !nome) return;
+
+        if (honey || Date.now() - loadedAt < 2000) {
+          renderSuccess(nome, app);
+          return;
+        }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Enviando...';
@@ -434,6 +473,7 @@
               _subject: `Novo feedback (${rating}★) - ${app} - ${nome}`,
               _template: 'table',
               _captcha: 'false',
+              _honey: '',
               app,
               nota: `${rating}/5`,
               nome,
@@ -447,13 +487,7 @@
           clearTimeout(timeout);
           if (!res.ok) throw new Error('Erro no envio');
 
-          formCard.innerHTML = `
-            <div class="success-box">
-              <h2 class="mono">[OK] Feedback recebido!</h2>
-              <p>Muito obrigado, <strong>${nome.replace(/</g, '&lt;')}</strong>! Sua opinião faz muita diferença para continuarmos evoluindo o <strong>${app}</strong>.</p>
-              <a href="index.html" class="btn-ghost">Voltar para &gt; init --dev</a>
-            </div>
-          `;
+          renderSuccess(nome, app);
         } catch (err) {
           clearTimeout(timeout);
           statusEl.className = 'status mono err';
