@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurança &amp; Privacidade | &gt; init --dev</title>
+  <meta name="description" content="Central de Segurança e Privacidade da > init --dev: arquitetura de proteção, criptografia HTTPS/TLS, pagamentos via Stripe PCI-DSS, LGPD e verificação pública independente." />
+  <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
+  <link rel="canonical" href="https://initdevbr.com.br/seguranca.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b0e;
+      --surface: #0e1318;
+      --surface-hover: #131a21;
+      --border: #1e2933;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --body: #cbd5e1;
+      --green: #00ff41;
+      --green-dim: rgba(0, 255, 65, 0.12);
+      --green-border: rgba(0, 255, 65, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 11, 14, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid var(--green-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 720px;
+      margin-bottom: 12px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--green);
+      margin: 40px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green-border);
+    }
+
+    .card-tag {
+      font-size: 0.76rem;
+      color: var(--green);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--body);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-top: 18px;
+    }
+
+    .panel p {
+      color: var(--body);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .panel p:last-child { margin-bottom: 0; }
+
+    .verify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .verify-link {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #080b0e;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .verify-link:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .verify-link strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .verify-link span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .verify-link .cta {
+      color: var(--green);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .checklist li {
+      color: var(--body);
+      font-size: 0.93rem;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .inline-link {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .inline-link:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--green); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand mono" href="/">&gt; init --dev</a>
+      <a class="back-link mono" href="/">&larr; Voltar ao portfólio</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="badge mono">$ ./init --security --trust-center</div>
+    <h1>Segurança &amp; Privacidade</h1>
+    <p class="lead">
+      Transparência técnica sobre como protegemos as contas, os dados operacionais e os pagamentos em todo o ecossistema de aplicativos da <strong class="mono">&gt; init --dev</strong>.
+    </p>
+    <p class="updated mono">Última revisão de segurança: 26 de dezembro de 2026</p>
+
+    <h2 class="section-title mono">// 01. Arquitetura de Proteção</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="card-tag mono">TRÂNSITO // TLS &amp; HSTS</span>
+        <h3>Criptografia ponta a ponta</h3>
+        <p>Todo o tráfego do site e dos 7 PWAs trafega exclusivamente por HTTPS (TLS 1.2/1.3) com HSTS ativo e certificados gerenciados na borda Cloudflare.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag mono">BORDA // CLOUDFLARE WAF</span>
+        <h3>Proteção contra abuso e força bruta</h3>
+        <p>Regras de firewall (WAF) e limitação de taxa (Rate Limiting) protegem rotas de login, autenticação e endpoints públicos contra tentativas automatizadas.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag mono">ACESSO // HASH &amp; RBAC</span>
+        <h3>Senhas protegidas e controle por perfil</h3>
+        <p>Senhas nunca são armazenadas em texto puro — utilizamos hash criptográfico (PBKDF2/SHA-256), sessões assinadas (JWT HS256) e separação de permissões por perfil.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag mono">PAGAMENTOS // PCI-DSS NÍVEL 1</span>
+        <h3>Cobranças 100% via Stripe</h3>
+        <p>Nenhum dado de cartão de crédito passa ou fica salvo nos nossos servidores. Todo o checkout e as assinaturas são processados pela Stripe com verificação criptográfica de webhooks (HMAC).</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag mono">DADOS // ISOLAMENTO &amp; BACKUP</span>
+        <h3>Infraestrutura isolada por app</h3>
+        <p>Cada aplicativo opera em Worker e banco de dados D1 dedicados, com isolamento estrito por conta, cabeçalhos restritivos (CSP, X-Frame-Options, nosniff) e backups periódicos.</p>
+      </article>
+
+      <article class="card">
+        <span class="card-tag mono">PRIVACIDADE // LGPD</span>
+        <h3>Coleta mínima e controle do titular</h3>
+        <p>Coletamos apenas o necessário para operar sua conta. Não vendemos nem compartilhamos dados de clientes com terceiros, e você pode solicitar exclusão a qualquer momento.</p>
+      </article>
+    </div>
+
+    <h2 class="section-title mono">// 02. Verificação Pública Independente</h2>
+    <div class="panel">
+      <p>
+        Em vez de selos estáticos sem verificação, você pode auditar os cabeçalhos de segurança e a configuração TLS de <strong>initdevbr.com.br</strong> ao vivo em ferramentas independentes reconhecidas mundialmente:
+      </p>
+      <div class="verify-grid">
+        <a class="verify-link" href="https://www.ssllabs.com/ssltest/analyze.html?d=initdevbr.com.br" target="_blank" rel="noopener noreferrer">
+          <strong>Qualys SSL Labs</strong>
+          <span>Auditoria de certificado SSL/TLS, protocolos e HSTS.</span>
+          <span class="cta mono">Verificar ao vivo &rarr;</span>
+        </a>
+        <a class="verify-link" href="https://developer.mozilla.org/en-US/observatory/analyze?host=initdevbr.com.br" target="_blank" rel="noopener noreferrer">
+          <strong>MDN HTTP Observatory</strong>
+          <span>Análise de Content-Security-Policy, headers HTTP e boas práticas.</span>
+          <span class="cta mono">Verificar ao vivo &rarr;</span>
+        </a>
+        <a class="verify-link" href="https://securityheaders.com/?q=https%3A%2F%2Finitdevbr.com.br&amp;followRedirects=on" target="_blank" rel="noopener noreferrer">
+          <strong>SecurityHeaders.com</strong>
+          <span>Inspeção dos cabeçalhos HTTP de defesa no navegador.</span>
+          <span class="cta mono">Verificar ao vivo &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title mono">// 03. Auditorias Contínuas &amp; Hardening</h2>
+    <div class="panel">
+      <p>
+        Mantemos um ciclo contínuo de revisão de código e testes de segurança nos 7 aplicativos do portfólio (ManutCar, Cadeira &amp; Caixa, Forno &amp; Fila, Costura &amp; Prazo, Balcão &amp; Rota, Orça &amp; Fecha e Vidro &amp; Ferro):
+      </p>
+      <ul class="checklist">
+        <li><strong>Dezembro/2026 — Auditoria completa do portfólio:</strong> endurecimento de cabeçalhos HTTP (CSP, HSTS, X-Frame-Options, nosniff), proteção contra XSS, idempotência e validação HMAC em webhooks Stripe, RBAC por perfil e validação de uploads por assinatura de arquivo (magic bytes).</li>
+        <li><strong>Smoke tests automatizados pós-deploy:</strong> verificação contínua de cabeçalhos de segurança, limites de payload e disponibilidade após publicações.</li>
+        <li><strong>Acesso administrativo blindado:</strong> autenticação em dois fatores (TOTP) e bloqueio geográfico no painel central.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title mono">// 04. Divulgação Responsável &amp; LGPD</h2>
+    <div class="panel">
+      <p>
+        Encontrou alguma possível falha de segurança ou deseja exercer seus direitos previstos na LGPD (acesso, correção ou exclusão de dados)? Envie um e-mail para <a class="inline-link mono" href="mailto:contato@initdevbr.com.br?subject=%5BSEGURAN%C3%87A%5D%20Relato%20ou%20Solicita%C3%A7%C3%A3o">contato@initdevbr.com.br</a> com o assunto <code>[SEGURANÇA]</code>.
+      </p>
+      <p>
+        Para mais detalhes legais, consulte nossa <a class="inline-link" href="privacidade.html">Política de Privacidade</a> e nossos <a class="inline-link" href="termos.html">Termos de Uso</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="mono">&gt; init --dev — PWAs para autônomos e MEIs</span>
+      <div class="footer-links mono">
+        <a href="/">Início</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="mailto:contato@initdevbr.com.br">Contato</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

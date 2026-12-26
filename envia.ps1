@@ -1,7 +1,7 @@
 ﻿# Script completo de validação, envio e smoke check — Site Oficial (> init --dev)
 # Publica no GitHub Pages (initdevbr.github.io -> https://initdevbr.com.br)
 param(
-  [string]$Mensagem = "chore(analytics,deploy): adiciona tracker Metricool com CSP liberada e cria envia.ps1"
+  [string]$Mensagem = "feat(security): adiciona pagina Seguranca & Privacidade, extrai JS inline e endurece CSP"
 )
 
 $ErrorActionPreference = "Continue"
@@ -37,13 +37,17 @@ try {
 # 2/5 Validação de arquivos críticos e feedbacks.json
 Write-Host "2/5 Validando arquivos críticos e feedbacks.json..." -ForegroundColor Cyan
 try {
-  $obrigatorios = @("index.html", "avaliar.html", "privacidade.html", "termos.html", "CNAME", "favicon.svg", "og-image.jpg", "feedbacks.json")
+  $obrigatorios = @("index.html", "avaliar.html", "seguranca.html", "privacidade.html", "termos.html", "js/main.js", "js/avaliar.js", "CNAME", "favicon.svg", "og-image.jpg", "feedbacks.json")
   $faltando = $obrigatorios | Where-Object { -not (Test-Path $_) }
   if ($faltando.Count -gt 0) {
     Registrar-Erro "2/5 Arquivos" ("Arquivos ausentes: " + ($faltando -join ", "))
   } else {
     $null = Get-Content -Raw -Encoding UTF8 "feedbacks.json" | ConvertFrom-Json
-    Write-Host "  Arquivos críticos OK | feedbacks.json válido" -ForegroundColor Green
+    node --check "js/main.js"
+    if ($LASTEXITCODE -ne 0) { throw "Erro de sintaxe em js/main.js" }
+    node --check "js/avaliar.js"
+    if ($LASTEXITCODE -ne 0) { throw "Erro de sintaxe em js/avaliar.js" }
+    Write-Host "  Arquivos críticos OK | feedbacks.json e JS válidos" -ForegroundColor Green
   }
 } catch {
   Registrar-Erro "2/5 Arquivos/JSON" $_.Exception.Message
