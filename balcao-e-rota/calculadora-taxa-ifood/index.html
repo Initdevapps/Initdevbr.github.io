@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Taxa do iFood: Quanto Você Perde por Mês | Balcão &amp; Rota</title>
+  <meta name="description" content="Simule quanto sua lanchonete, pizzaria ou hamburgueria deixa de comissão no iFood (Plano Básico 12% ou Entrega 23% + pagamento online + mensalidade) vs. cardápio próprio taxa 0%." />
+  <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.initdevbr.com.br; script-src 'self'; object-src 'none'; base-uri 'self';" />
+  <link rel="canonical" href="https://initdevbr.com.br/balcao-e-rota/calculadora-taxa-ifood/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="> init --dev" />
+  <meta property="og:url" content="https://initdevbr.com.br/balcao-e-rota/calculadora-taxa-ifood/" />
+  <meta property="og:title" content="Calculadora de Taxa do iFood: Quanto Você Perde por Mês | Balcão &amp; Rota" />
+  <meta property="og:description" content="Veja em reais quanto a comissão do iFood leva por mês e por ano da sua operação de delivery." />
+  <meta property="og:image" content="https://balcaoerota.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://balcaoerota.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <link rel="stylesheet" href="../../css/lp.css" />
+  <link rel="stylesheet" href="../../css/calc.css" />
+  <style>:root { --accent: #6366f1; --accent-end: #4f46e5; --accent-soft: #6366f122; --accent-text: #ffffff; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "> init --dev", "item": "https://initdevbr.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Balcão & Rota", "item": "https://initdevbr.com.br/balcao-e-rota/" },
+      { "@type": "ListItem", "position": 3, "name": "Calculadora de Taxa iFood", "item": "https://initdevbr.com.br/balcao-e-rota/calculadora-taxa-ifood/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Taxa iFood vs Delivery Próprio — Balcão & Rota",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "url": "https://initdevbr.com.br/balcao-e-rota/calculadora-taxa-ifood/",
+    "description": "Simulador gratuito de comissões do iFood (12% / 23% + 3,2% pagamento online + mensalidade) comparado ao delivery próprio sem comissão por pedido.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qual é a taxa real do iFood por pedido?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No Plano Básico, a comissão é de 12% + 3,2% de pagamento online (total ~15,2%) mais mensalidade. No Plano Entrega, sobe para 23% + 3,2% (total ~26,2%) mais mensalidade." }
+      },
+      {
+        "@type": "Question",
+        "name": "Como migrar clientes do iFood para o delivery próprio sem perder vendas?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Envie um panfleto ou cupom na embalagem oferecendo 10% de desconto ou entrega grátis no seu link próprio. Mesmo dando desconto, você economiza a comissão do marketplace." }
+      },
+      {
+        "@type": "Question",
+        "name": "O Balcão & Rota cobra comissão por pedido?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nunca. O Balcão & Rota tem taxa 0% por pedido, cardápio digital próprio, PDV de balcão e gestão de motoboys." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="lp-header">
+    <div class="container lp-nav">
+      <a class="lp-brand mono" href="../../">&gt; init --dev</a>
+      <div class="lp-nav-actions">
+        <a class="btn btn-secondary btn-sm" href="../">Sobre o Balcão &amp; Rota</a>
+        <a class="btn btn-primary btn-sm" href="https://balcaoerota.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=header" target="_blank" rel="noopener noreferrer">Abrir App Grátis →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Início</a> / <a href="../">Balcão &amp; Rota</a> / <span>Calculadora de Taxa iFood</span>
+      </nav>
+    </div>
+
+    <section class="calc-hero">
+      <div class="container">
+        <div class="lp-badge mono">FERRAMENTA GRÁTIS · SEM LOGIN</div>
+        <h1>Calculadora de Taxa do iFood: Quanto Você Deixa na Mesa?</h1>
+        <p class="lp-hero-lead">
+          Veja exatamente quanto sai do caixa da sua lanchonete, pizzaria ou restaurante todo mês em comissões, taxa de pagamento online e mensalidade — e quanto economizaria no canal próprio.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <div class="calc-card-title"><span>1. Seu Volume no Marketplace</span></div>
+
+            <div class="calc-row-2 calc-field">
+              <div>
+                <label for="br-pedidos">Pedidos por mês</label>
+                <input id="br-pedidos" class="calc-input" type="number" min="0" step="10" value="300" />
+              </div>
+              <div>
+                <label for="br-ticket">Ticket médio por pedido (R$)</label>
+                <input id="br-ticket" class="calc-input" type="number" min="1" step="1" value="55" />
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label for="br-plano">Plano do Marketplace</label>
+              <select id="br-plano" class="calc-select">
+                <option value="12" selected>Plano Básico — Entrega própria (12%)</option>
+                <option value="23">Plano Entrega — Entregador do app (23%)</option>
+                <option value="27">Com antecipação / campanhas (27%)</option>
+              </select>
+            </div>
+
+            <div class="calc-row-2 calc-field">
+              <div>
+                <label for="br-online">Taxa pagamento online (%)</label>
+                <input id="br-online" class="calc-input" type="number" min="0" max="15" step="0.1" value="3.2" />
+              </div>
+              <div>
+                <label for="br-mensal">Mensalidade fixa (R$)</label>
+                <input id="br-mensal" class="calc-input" type="number" min="0" step="10" value="130" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title"><span>2. Impacto no Seu Caixa</span></div>
+
+            <div class="calc-kpi-main">
+              <div class="calc-kpi-label mono">VOCÊ PAGA DE TAXA POR MÊS</div>
+              <div id="br-out-mes" class="calc-kpi-value">R$ 0,00 / mês</div>
+              <div id="br-out-sub" class="calc-kpi-sub">Calculado automaticamente.</div>
+            </div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi-mini">
+                <span>Total perdido em 1 ano</span>
+                <strong id="br-out-ano">R$ 0,00</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Faturamento bruto / mês</span>
+                <strong id="br-out-fat">R$ 0,00</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Taxa efetiva real</span>
+                <strong id="br-out-efetiva">0%</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Equivale a trabalhar de graça em</span>
+                <strong id="br-out-gratis">0 pedidos/mês</strong>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <a class="btn btn-primary" href="https://balcaoerota.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=result_cta" target="_blank" rel="noopener noreferrer">Montar Cardápio Taxa 0% no Balcão &amp; Rota →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="container">
+        <div class="lp-cta-box">
+          <div>
+            <h2>Pare de pagar comissão sobre clientes que já são seus</h2>
+            <p>O <strong>Balcão &amp; Rota</strong> oferece cardápio próprio, fila da cozinha e controle de motoboys com <strong>0% de comissão por pedido</strong>.</p>
+          </div>
+          <a class="btn btn-primary" href="https://balcaoerota.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=cta_box" target="_blank" rel="noopener noreferrer">Começar Grátis →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="faq">
+      <div class="container">
+        <span class="lp-section-tag mono">DÚVIDAS FREQUENTES</span>
+        <h2>Perguntas sobre comissão de delivery</h2>
+        <div class="lp-faq">
+          <details>
+            <summary>Vale a pena sair 100% do iFood?</summary>
+            <p>Não precisa sair: use o marketplace como vitrine para conquistar o cliente na primeira compra e fidelize a recompra no seu cardápio próprio sem comissão.</p>
+          </details>
+          <details>
+            <summary>O cliente precisa baixar aplicativo para pedir no Balcão &amp; Rota?</summary>
+            <p>Não. O cardápio abre instantaneamente no navegador do celular e o pedido já cai organizado no seu painel e no WhatsApp.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="container">
+      <p class="lp-hub-title mono">OUTRAS CALCULADORAS GRÁTIS DA &gt; init --dev</p>
+      <ul class="lp-hub-links">
+        <li><a href="../../vidro-e-ferro/calculadora-corte-6m/">Corte Barra 6m</a></li>
+        <li><a href="../../costura-e-prazo/calculadora-preco-costura/">Preço de Costura</a></li>
+        <li><a href="../../manutcar/calculadora-custo-km/">Custo por KM</a></li>
+        <li><a href="../../orca-e-fecha/gerador-orcamento-whatsapp/">Orçamento WhatsApp</a></li>
+        <li><a href="../../forno-e-fila/calculadora-preco-marmita/">Preço de Marmita</a></li>
+        <li><a href="../../cadeira-e-caixa/calculadora-comissao-barbearia/">Comissão Barbearia</a></li>
+      </ul>
+      <div class="lp-legal">
+        <span>&gt; init --dev · Ferramentas gratuitas para autônomos e MEIs</span>
+        <span>
+          <a href="../">Balcão &amp; Rota</a> ·
+          <a href="../../seguranca.html">Segurança</a> ·
+          <a href="../../privacidade.html">Privacidade</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/calc-balcao.js" defer></script>
+</body>
+</html>

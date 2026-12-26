@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Custo por KM e Lucro Real Uber / 99 Grátis | ManutCar</title>
+  <meta name="description" content="Descubra seu custo real por km rodado (combustível, manutenção e aluguel/parcela) e quanto sobra de lucro líquido na semana rodando na Uber ou 99. Grátis e sem login." />
+  <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.initdevbr.com.br; script-src 'self'; object-src 'none'; base-uri 'self';" />
+  <link rel="canonical" href="https://initdevbr.com.br/manutcar/calculadora-custo-km/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="> init --dev" />
+  <meta property="og:url" content="https://initdevbr.com.br/manutcar/calculadora-custo-km/" />
+  <meta property="og:title" content="Calculadora de Custo por KM e Lucro Real Uber / 99 Grátis | ManutCar" />
+  <meta property="og:description" content="Calcule combustível, reserva de manutenção e parcela do carro para saber qual o valor mínimo por km que vale a pena aceitar." />
+  <meta property="og:image" content="https://manutcar.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://manutcar.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <link rel="stylesheet" href="../../css/lp.css" />
+  <link rel="stylesheet" href="../../css/calc.css" />
+  <style>:root { --accent: #10b981; --accent-end: #059669; --accent-soft: #10b98122; --accent-text: #06131c; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "> init --dev", "item": "https://initdevbr.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "ManutCar", "item": "https://initdevbr.com.br/manutcar/" },
+      { "@type": "ListItem", "position": 3, "name": "Calculadora de Custo por KM", "item": "https://initdevbr.com.br/manutcar/calculadora-custo-km/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Custo por KM — ManutCar",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "url": "https://initdevbr.com.br/manutcar/calculadora-custo-km/",
+    "description": "Calculadora online gratuita de custo por quilômetro rodado e lucro real para motoristas de aplicativo (Uber, 99, Indrive).",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Como calcular o custo por km rodado na Uber e 99?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Divida o preço do combustível pelo consumo (km/L), some a reserva de manutenção/pneus por km (média de R$ 0,25 a R$ 0,35/km) e adicione o aluguel ou parcela semanal dividido pelos km rodados." }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto devo reservar para manutenção por km?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Para carros populares a combustão, reservar entre R$ 0,25 e R$ 0,35 por km cobre troca de óleo, pastilhas, pneus, embreagem e revisões preventivas." }
+      },
+      {
+        "@type": "Question",
+        "name": "Como controlar as trocas de óleo e revisões do carro automaticamente?",
+        "acceptedAnswer": { "@type": "Answer", "text": "O app gratuito ManutCar acompanha o hodômetro, avisa antes de vencer óleo, correia e filtros e registra seus ganhos e gastos por km." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="lp-header">
+    <div class="container lp-nav">
+      <a class="lp-brand mono" href="../../">&gt; init --dev</a>
+      <div class="lp-nav-actions">
+        <a class="btn btn-secondary btn-sm" href="../">Sobre o ManutCar</a>
+        <a class="btn btn-primary btn-sm" href="https://manutcar.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=header" target="_blank" rel="noopener noreferrer">Abrir App Grátis →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Início</a> / <a href="../">ManutCar</a> / <span>Calculadora de Custo por KM</span>
+      </nav>
+    </div>
+
+    <section class="calc-hero">
+      <div class="container">
+        <div class="lp-badge mono">FERRAMENTA GRÁTIS · SEM LOGIN</div>
+        <h1>Calculadora de Custo por KM e Lucro Real (Uber / 99)</h1>
+        <p class="lp-hero-lead">
+          Descubra em segundos quanto custa cada quilômetro que seu carro roda e quanto realmente sobra limpo no bolso depois do combustível, manutenção e aluguel/parcela.
+        </p>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <div class="calc-card-title"><span>1. Seus Custos e Rodagem</span></div>
+
+            <div class="calc-row-2 calc-field">
+              <div>
+                <label for="mc-combustivel">Preço do combustível (R$/L)</label>
+                <input id="mc-combustivel" class="calc-input" type="number" min="0.5" step="0.1" value="5.90" />
+              </div>
+              <div>
+                <label for="mc-consumo">Consumo médio (km/L)</label>
+                <input id="mc-consumo" class="calc-input" type="number" min="2" step="0.5" value="10.5" />
+              </div>
+            </div>
+
+            <div class="calc-row-2 calc-field">
+              <div>
+                <label for="mc-manut">Reserva manutenção (R$/km)</label>
+                <input id="mc-manut" class="calc-input" type="number" min="0" step="0.05" value="0.28" />
+                <span class="calc-hint">Óleo, pneus, freio, revisão</span>
+              </div>
+              <div>
+                <label for="mc-fixo">Aluguel / Parcela + Seguro (R$/sem)</label>
+                <input id="mc-fixo" class="calc-input" type="number" min="0" step="10" value="650" />
+              </div>
+            </div>
+
+            <div class="calc-row-2 calc-field">
+              <div>
+                <label for="mc-km">KM rodados por semana</label>
+                <input id="mc-km" class="calc-input" type="number" min="10" step="50" value="1200" />
+              </div>
+              <div>
+                <label for="mc-bruto">Ganho bruto na semana (R$)</label>
+                <input id="mc-bruto" class="calc-input" type="number" min="0" step="50" value="2200" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-card-title"><span>2. Raio-X do Seu Lucro</span></div>
+
+            <div class="calc-kpi-main">
+              <div class="calc-kpi-label mono">SEU CUSTO REAL POR KM</div>
+              <div id="mc-out-custokm" class="calc-kpi-value">R$ 0,00 / km</div>
+              <div id="mc-out-sub" class="calc-kpi-sub">Calculado automaticamente.</div>
+            </div>
+
+            <div id="mc-alert" class="calc-alert"></div>
+
+            <div class="calc-kpi-grid">
+              <div class="calc-kpi-mini">
+                <span>Lucro líquido / semana</span>
+                <strong id="mc-out-lucrosem">R$ 0,00</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Lucro líquido / mês</span>
+                <strong id="mc-out-lucromes">R$ 0,00</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Lucro líquido por KM</span>
+                <strong id="mc-out-ganhokm">R$ 0,00 / km</strong>
+              </div>
+              <div class="calc-kpi-mini">
+                <span>Margem real sobre bruto</span>
+                <strong id="mc-out-margem">0%</strong>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <a class="btn btn-primary" href="https://manutcar.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=result_cta" target="_blank" rel="noopener noreferrer">Controlar Meu Carro no ManutCar →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="container">
+        <div class="lp-cta-box">
+          <div>
+            <h2>Nunca mais perca o prazo do óleo, correia ou revisão</h2>
+            <p>O <strong>ManutCar</strong> é gratuito e mostra alertas por KM, histórico de abastecimentos e custo real do seu veículo no celular.</p>
+          </div>
+          <a class="btn btn-primary" href="https://manutcar.initdevbr.com.br/?utm_source=portal_calc&amp;utm_medium=cta_box" target="_blank" rel="noopener noreferrer">Usar ManutCar Grátis →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="faq">
+      <div class="container">
+        <span class="lp-section-tag mono">DÚVIDAS FREQUENTES</span>
+        <h2>Perguntas sobre custo por km</h2>
+        <div class="lp-faq">
+          <details>
+            <summary>Por que não basta descontar só a gasolina?</summary>
+            <p>Quem desconta apenas o combustível acha que ganhou bem na semana, mas quando estoura uma manutenção de pneu, freio ou embreagem acaba ficando no prejuízo ou se endividando.</p>
+          </details>
+          <details>
+            <summary>Serve para carro próprio quitado?</summary>
+            <p>Sim. Basta colocar no campo semanal apenas o valor proporcional do seguro + IPVA dividido por 52 semanas (ex: R$ 90/semana) e manter a reserva de manutenção.</p>
+          </details>
+          <details>
+            <summary>Serve para moto de entrega (iFood / motoboy)?</summary>
+            <p>Sim! Ajuste o consumo para 30–38 km/L e a reserva de manutenção para R$ 0,12–0,18/km para ter o custo exato da moto.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="container">
+      <p class="lp-hub-title mono">OUTRAS CALCULADORAS GRÁTIS DA &gt; init --dev</p>
+      <ul class="lp-hub-links">
+        <li><a href="../../vidro-e-ferro/calculadora-corte-6m/">Corte Barra 6m</a></li>
+        <li><a href="../../costura-e-prazo/calculadora-preco-costura/">Preço de Costura</a></li>
+        <li><a href="../../balcao-e-rota/calculadora-taxa-ifood/">Taxa iFood</a></li>
+        <li><a href="../../orca-e-fecha/gerador-orcamento-whatsapp/">Orçamento WhatsApp</a></li>
+        <li><a href="../../forno-e-fila/calculadora-preco-marmita/">Preço de Marmita</a></li>
+        <li><a href="../../cadeira-e-caixa/calculadora-comissao-barbearia/">Comissão Barbearia</a></li>
+      </ul>
+      <div class="lp-legal">
+        <span>&gt; init --dev · Ferramentas gratuitas para autônomos e MEIs</span>
+        <span>
+          <a href="../">ManutCar</a> ·
+          <a href="../../seguranca.html">Segurança</a> ·
+          <a href="../../privacidade.html">Privacidade</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/calc-manutcar.js" defer></script>
+</body>
+</html>

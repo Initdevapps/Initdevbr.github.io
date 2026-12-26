@@ -41,6 +41,41 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://initdevbr.com.br/vidro-e-ferro/calculadora-corte-6m/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/costura-e-prazo/calculadora-preco-costura/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/manutcar/calculadora-custo-km/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/balcao-e-rota/calculadora-taxa-ifood/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/orca-e-fecha/gerador-orcamento-whatsapp/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/forno-e-fila/calculadora-preco-marmita/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://initdevbr.com.br/cadeira-e-caixa/calculadora-comissao-barbearia/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://initdevbr.com.br/seguranca.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
