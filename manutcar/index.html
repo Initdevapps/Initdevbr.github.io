@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App para Motorista de Aplicativo Grátis — Custo/km e Lucro | ManutCar</title>
+  <meta name="description" content="Descubra seu custo real por km e lucro líquido na Uber, 99 e iFood. Controle abastecimentos, revisões, Tabela FIPE, IPVA das 27 UFs e rode até offline. Comece grátis." />
+  <meta name="theme-color" content="#080b0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.initdevbr.com.br; script-src 'self'; object-src 'none'; base-uri 'self';" />
+  <link rel="canonical" href="https://initdevbr.com.br/manutcar/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="> init --dev" />
+  <meta property="og:url" content="https://initdevbr.com.br/manutcar/" />
+  <meta property="og:title" content="App para Motorista de Aplicativo Grátis — Custo/km e Lucro | ManutCar" />
+  <meta property="og:description" content="Custo real por km (TCO), lucro líquido na Uber/99/iFood, abastecimentos km/L, Tabela FIPE, IPVA 27 UFs, importador CSV/PDF e fila offline." />
+  <meta property="og:image" content="https://manutcar.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://manutcar.initdevbr.com.br/icons/og-share.jpg?v=2" />
+  <link rel="stylesheet" href="../css/lp.css" />
+  <style>:root { --accent: #10b981; --accent-end: #06b6d4; --accent-soft: #10b98122; --accent-text: #06131c; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "> init --dev", "item": "https://initdevbr.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "ManutCar", "item": "https://initdevbr.com.br/manutcar/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ManutCar",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "inLanguage": "pt-BR",
+    "url": "https://manutcar.initdevbr.com.br/",
+    "description": "Aplicativo gratuito para motoristas de aplicativo (Uber, 99, iFood), taxistas e donos de veículos calcularem custo real por km, lucro líquido, abastecimentos (km/L), manutenções, Tabela FIPE e IPVA das 27 UFs — até offline.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "publisher": { "@type": "Organization", "name": "> init --dev", "url": "https://initdevbr.com.br/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O ManutCar é gratuito para motoristas de Uber, 99 e iFood?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sim. O Plano Free custa R$ 0 para 1 veículo e inclui abastecimentos (km/L), revisões, ganhos diários, painel TCO (custo/km e lucro líquido), Tabela FIPE, IPVA 27 UFs, GPS de postos e fila offline." }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona sem internet na estrada ou no posto?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sim. O ManutCar tem fila offline idempotente: você lança abastecimentos e corridas sem sinal e ele sincroniza automaticamente quando a internet voltar." }
+      },
+      {
+        "@type": "Question",
+        "name": "Consigo importar extratos CSV/PDF e gerar relatório pro contador?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sim. O app importa extratos CSV e PDF (até 5/mês no Free; ilimitados no Pro), lê CRLV/CNH em PDF e exporta relatório completo para IR no Plano Pro." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="lp-header">
+    <div class="container lp-nav">
+      <a class="lp-brand mono" href="../">&gt; init --dev</a>
+      <div class="lp-nav-actions">
+        <a class="btn btn-secondary btn-sm" href="../#apps">Ver todos os apps</a>
+        <a class="btn btn-primary btn-sm" href="https://manutcar.initdevbr.com.br/?utm_source=portal_lp&amp;utm_medium=header" target="_blank" rel="noopener noreferrer">Abrir ManutCar →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Início</a> / <span>ManutCar</span>
+      </nav>
+    </div>
+
+    <section class="lp-hero">
+      <div class="container">
+        <div class="lp-badge mono">MOTORISTAS DE APP (UBER, 99, IFOOD) &amp; FROTA</div>
+        <h1>Calcule seu custo real por km e lucro líquido na Uber, 99 e iFood — grátis</h1>
+        <p class="lp-hero-lead">
+          Não trabalhe no escuro olhando só o bruto do aplicativo. O <strong>ManutCar</strong> cruza seus ganhos diários com abastecimentos, revisões, pneus, seguro e IPVA para mostrar quanto sobra limpo de verdade — até offline.
+        </p>
+        <div class="lp-cta-row">
+          <a class="btn btn-primary" href="https://manutcar.initdevbr.com.br/?utm_source=portal_lp&amp;utm_medium=hero" target="_blank" rel="noopener noreferrer">Começar Grátis (1 veículo) →</a>
+          <a class="btn btn-secondary" href="#recursos">Ver funcionalidades</a>
+        </div>
+        <ul class="lp-trust">
+          <li>Grátis completo para 1 veículo</li>
+          <li>Custo real por km (TCO) automático</li>
+          <li>Tabela FIPE + IPVA 27 UFs</li>
+          <li>Funciona até sem sinal (fila offline)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="container">
+        <span class="lp-section-tag mono">ANTES VS. DEPOIS</span>
+        <h2>Saiba se a corrida paga o carro antes do pneu ou IPVA chegar</h2>
+        <div class="lp-grid-2">
+          <article class="lp-card lp-pain">
+            <h3>Sem o ManutCar</h3>
+            <p>Você vê o faturamento bruto no app e acha que lucrou bem — até chegar a troca de óleo, pneu, revisão ou IPVA e engolir o ganho do mês inteiro.</p>
+          </article>
+          <article class="lp-card lp-gain">
+            <h3>Com o ManutCar</h3>
+            <p>Você lança ganhos e abastecimento em 10 segundos (mesmo sem internet), vê seu km/L exato, o custo real por km, alertas de revisão e o lucro líquido real do mês.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="recursos">
+      <div class="container">
+        <span class="lp-section-tag mono">FUNCIONALIDADES</span>
+        <h2>Painel financeiro e automotivo completo no seu bolso</h2>
+        <p class="lp-section-sub">Feito para motoristas de Uber, 99, Indrive, iFood, taxistas e proprietários de carros ou motos.</p>
+        <div class="lp-grid-3">
+          <article class="lp-card">
+            <h3>Motor TCO &amp; Lucro Líquido</h3>
+            <p>Cruza ganhos por plataforma com todas as despesas do veículo para calcular seu custo real por km e lucro limpo.</p>
+          </article>
+          <article class="lp-card">
+            <h3>Abastecimentos de Precisão</h3>
+            <p>Lançamento em milésimos (litros e R$/L), média automática de km/L e atualização automática do hodômetro.</p>
+          </article>
+          <article class="lp-card">
+            <h3>Tabela FIPE &amp; IPVA 27 UFs</h3>
+            <p>Valor atualizado pela Tabela FIPE e calendário oficial de IPVA/Licenciamento do seu estado com lembretes automáticos.</p>
+          </article>
+          <article class="lp-card">
+            <h3>Importador CSV/PDF &amp; CRLV</h3>
+            <p>Importe extratos de aplicativos sem digitar um por um e extraia dados de CRLV/CNH em PDF direto no navegador.</p>
+          </article>
+          <article class="lp-card">
+            <h3>Fila Offline Idempotente</h3>
+            <p>Sem sinal na rua ou no posto? Lance normalmente — o app sincroniza sozinho sem duplicar quando a conexão voltar.</p>
+          </article>
+          <article class="lp-card">
+            <h3>GPS de Postos &amp; Relatório IR</h3>
+            <p>Localize postos próximos por GPS, salve favoritos e exporte relatório pronto para contador e declaração de IR (Pro).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="planos">
+      <div class="container">
+        <span class="lp-section-tag mono">PLANOS TRANSPARENTES</span>
+        <h2>Plano Free completo para 1 veículo</h2>
+        <div class="lp-table-wrap">
+          <table class="lp-table">
+            <thead>
+              <tr>
+                <th>Recurso</th>
+                <th>Plano Free (R$ 0)</th>
+                <th>Plano Pro (Mensal ou Anual -35%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Veículos na garagem</td><td>1 veículo</td><td>Ilimitados</td></tr>
+              <tr><td>Abastecimentos (km/L), Manutenções e Ganhos</td><td>Incluído</td><td>Incluído</td></tr>
+              <tr><td>Dashboard TCO (Custo/km e Lucro Líquido)</td><td>Incluído</td><td>Incluído</td></tr>
+              <tr><td>Tabela FIPE + IPVA 27 UFs + GPS Postos + Offline</td><td>Incluído</td><td>Incluído</td></tr>
+              <tr><td>Importador de Ganhos CSV / PDF</td><td>Até 5/mês</td><td>Ilimitado</td></tr>
+              <tr><td>Relatório Contador (HTML imprimível &amp; CSV)</td><td>—</td><td>Liberado</td></tr>
+              <tr><td>Indique &amp; Ganhe com QR Code (+30 dias Pro)</td><td>Incluído</td><td>Até 12 prêmios/ano</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="faq">
+      <div class="container">
+        <span class="lp-section-tag mono">DÚVIDAS FREQUENTES</span>
+        <h2>Perguntas sobre o ManutCar</h2>
+        <div class="lp-faq">
+          <details>
+            <summary>O ManutCar é gratuito?</summary>
+            <p>Sim. O Plano Free custa R$ 0 para 1 veículo com abastecimentos, revisões, ganhos, TCO, Tabela FIPE, IPVA 27 UFs e fila offline.</p>
+          </details>
+          <details>
+            <summary>Serve para carro e moto?</summary>
+            <p>Sim — atende motoristas de Uber, 99, Indrive, taxistas, motoboys de iFood e qualquer dono de carro ou moto.</p>
+          </details>
+          <details>
+            <summary>Preciso baixar na loja de aplicativos?</summary>
+            <p>Não. Ele abre direto no navegador e instala na tela inicial do celular como PWA leve com funcionamento offline real.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="container">
+        <div class="lp-cta-box">
+          <div>
+            <h2>Descubra quanto sobra limpo por km hoje</h2>
+            <p>Crie sua conta gratuita e cadastre seu veículo no ManutCar em menos de 1 minuto.</p>
+          </div>
+          <a class="btn btn-primary" href="https://manutcar.initdevbr.com.br/?utm_source=portal_lp&amp;utm_medium=cta_final" target="_blank" rel="noopener noreferrer">Criar Conta Grátis →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="container">
+      <p class="lp-hub-title mono">OUTROS APPS GRATUITOS DA &gt; init --dev</p>
+      <ul class="lp-hub-links">
+        <li><a href="../costura-e-prazo/">Costura &amp; Prazo</a></li>
+        <li><a href="../vidro-e-ferro/">Vidro &amp; Ferro</a></li>
+        <li><a href="../forno-e-fila/">Forno &amp; Fila</a></li>
+        <li><a href="../orca-e-fecha/">Orça &amp; Fecha</a></li>
+        <li><a href="../balcao-e-rota/">Balcão &amp; Rota</a></li>
+        <li><a href="../cadeira-e-caixa/">Cadeira &amp; Caixa</a></li>
+      </ul>
+      <div class="lp-legal">
+        <span>&gt; init --dev · PWAs para autônomos e MEIs</span>
+        <span>
+          <a href="../seguranca.html">Segurança</a> ·
+          <a href="../privacidade.html">Privacidade</a> ·
+          <a href="../termos.html">Termos</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
