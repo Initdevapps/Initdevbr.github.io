@@ -1,7 +1,7 @@
 ﻿# Script completo de validação, envio e smoke check — Site Oficial (> init --dev)
 # Publica no GitHub Pages (initdevbr.github.io -> https://initdevbr.com.br)
 param(
-  [string]$Mensagem = "feat(security): adiciona pagina Seguranca & Privacidade, extrai JS inline e endurece CSP"
+  [string]$Mensagem = "fix(csp): libera script-src self em seguranca.html para email-decode da Cloudflare"
 )
 
 $ErrorActionPreference = "Continue"
