@@ -37,23 +37,33 @@
   <main class="wrap">
     <a class="brand" href="/">&gt; init --dev</a>
     <h1>Política de Privacidade</h1>
-    <p class="muted">Última atualização: 24 de dezembro de 2026</p>
+    <p class="muted">Última atualização: 29 de dezembro de 2026</p>
 
     <h2>1. Dados Coletados</h2>
     <p>Os aplicativos da <strong>init --dev</strong> coletam apenas os dados estritamente necessários para o funcionamento das contas criadas pelos usuários (como e-mail de acesso e registros inseridos voluntariamente nos sistemas).</p>
-    <p>Nos formulários públicos do site (<em>Crie seu app!</em> e <em>Avaliar app</em>), coletamos apenas as informações enviadas voluntariamente pelo usuário (como nome, ramo/negócio, feedback e contato via WhatsApp ou e-mail), encaminhadas via FormSubmit exclusivamente para atendimento, contato sobre ideias de aplicativos e melhoria dos sistemas.</p>
+    <p>Nos formulários públicos do site (<em>Crie seu app!</em> e <em>Avaliar app</em>), coletamos apenas as informações enviadas voluntariamente pelo usuário (como nome, ramo/negócio, feedback e contato via WhatsApp ou e-mail), encaminhadas exclusivamente para atendimento, contato sobre ideias de aplicativos e melhoria dos sistemas.</p>
 
-    <h2>2. Uso de APIs Oficiais (TikTok)</h2>
+    <h2>2. Operadores Técnicos, Finalidades e Retenção</h2>
+    <p><strong>Não vendemos, alugamos nem compartilhamos dados de clientes para fins comerciais ou publicitários.</strong> Para viabilizar a operação técnica do site e dos aplicativos, utilizamos apenas operadores essenciais, sob suas respectivas políticas de segurança e privacidade:</p>
+    <ul>
+      <li><strong>Cloudflare:</strong> hospedagem de aplicação (Workers), banco de dados isolado por aplicativo (D1), entrega de conteúdo (CDN), criptografia TLS e firewall (WAF).</li>
+      <li><strong>Stripe:</strong> processamento de pagamentos e assinaturas (certificação PCI-DSS Nível 1). Nenhum dado de cartão de crédito transita ou é armazenado nos servidores da <strong>init --dev</strong>.</li>
+      <li><strong>FormSubmit:</strong> encaminhamento de mensagens enviadas voluntariamente nos formulários públicos do site institucional (<em>Crie seu app!</em> e <em>Avaliar app</em>).</li>
+      <li><strong>Metricool:</strong> métricas agregadas de audiência exclusivamente no site institucional (<code>initdevbr.com.br</code>); não é utilizado dentro dos aplicativos PWA autenticados.</li>
+    </ul>
+    <p>Os dados operacionais são retidos enquanto a conta permanecer ativa ou pelo prazo necessário ao cumprimento de obrigações legais, podendo ser excluídos a qualquer momento mediante solicitação do titular.</p>
+
+    <h2>3. Uso de APIs Oficiais (TikTok)</h2>
     <p>Quando o usuário autoriza a integração com o TikTok via OAuth (escopo <code>video.upload</code>), o token de acesso é armazenado apenas localmente no ambiente autorizado do proprietário da conta, sendo usado exclusivamente para enviar vídeos para os rascunhos (Inbox) da própria conta. Nenhum dado de terceiros é vendido ou compartilhado.</p>
 
-    <h2>3. Armazenamento e Segurança</h2>
+    <h2>4. Armazenamento e Segurança</h2>
     <p>Senhas são armazenadas com hash criptográfico (PBKDF2/SHA-256) e comunicações ocorrem exclusivamente via HTTPS. Para detalhes técnicos da nossa arquitetura de proteção e verificação pública independente, acesse nossa <a href="seguranca.html">Central de Segurança &amp; Privacidade</a>.</p>
 
-    <h2>4. Direitos do Titular (LGPD)</h2>
-    <p>O usuário pode solicitar a exclusão de sua conta e de seus dados a qualquer momento ou revogar permissões de integrações diretamente nas configurações da plataforma conectada.</p>
+    <h2>5. Direitos do Titular (LGPD)</h2>
+    <p>O usuário pode solicitar acesso, correção ou exclusão de sua conta e de seus dados a qualquer momento, ou revogar permissões de integrações diretamente nas configurações da plataforma conectada.</p>
 
-    <h2>5. Contato</h2>
-    <p>Para solicitações relacionadas à privacidade, acesse <a href="https://initdevbr.com.br/">initdevbr.com.br</a>.</p>
+    <h2>6. Contato</h2>
+    <p>Para solicitações relacionadas à privacidade ou proteção de dados, escreva para <a href="mailto:contato@initdevbr.com.br">contato@initdevbr.com.br</a> ou acesse <a href="https://initdevbr.com.br/">initdevbr.com.br</a>.</p>
   </main>
 </body>
 </html>
